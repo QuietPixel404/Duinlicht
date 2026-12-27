@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Duinlicht"><defs>
+<linearGradient id="sky" x2="0.2" y2="1"><stop stop-color="#272051"/><stop offset=".42" stop-color="#9963ae"/><stop offset=".78" stop-color="#ff866c"/><stop offset="1" stop-color="#ffda8b"/></linearGradient>
+<linearGradient id="sand" x2="1" y2=".25"><stop stop-color="#fff5c3"/><stop offset=".5" stop-color="#ffb562"/><stop offset="1" stop-color="#fd706e"/></linearGradient>
+<linearGradient id="front" x2=".8" y2="1"><stop stop-color="#8b438e"/><stop offset="1" stop-color="#231c53"/></linearGradient>
+<clipPath id="frame"><rect width="256" height="256" rx="60"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+<path fill="url(#sky)" d="M0 0H256V256H0Z"/>
+<circle cx="153" cy="106" r="52" fill="#fff3bf"/>
+<path fill="#fff" d="M62 48Q62 60 74 61Q62 62 62 74Q61 62 49 61Q61 60 62 48M84 34Q84 40 90 40Q84 41 84 47Q83 41 77 40Q83 40 84 34"/>
+<path fill="#d45784" d="M0 114Q50 102 130 146L256 187V256H0Z"/>
+<path fill="url(#sand)" d="M-5 180C100 176 139 93 270 109V256H0Z"/>
+<path fill="#ea616c" d="M265 109C184 109 96 190 96 202H265Z"/>
+<path fill="url(#front)" d="M0 142C99 129 139 224 256 178V256H0Z"/>
+<path fill="#251d52" d="M0 246C60 245 137 155 262 155V262H0Z"/>
+<path fill="#ffb77a" d="M0 239C86 222 128 151 262 155C147 159 88 236 0 249Z"/>
+</g></svg>

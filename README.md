@@ -1,36 +1,76 @@
-# Duinlicht 3.1
+<p align="center">
+  <img src="Docs/banner.svg" width="100%" alt="Duinlicht — Achtergronden voor macOS">
+</p>
 
-Een Nederlandstalige SwiftUI-app voor macOS. Bekijk populaire, nieuwe en willekeurige achtergronden van Wallhaven of blader door vijf categorieën. De app bevat ook vier eigen 5K-illustraties.
+<p align="center">
+  <strong>macOS 14+</strong> &nbsp; · &nbsp; SwiftUI &nbsp; · &nbsp; Nederlands &nbsp; · &nbsp; <a href="LICENSE">MIT</a>
+</p>
 
-## Gebruik
+<p align="center">
+  <a href="#installatie">Installatie</a> &nbsp; · &nbsp;
+  <a href="#bediening">Bediening</a> &nbsp; · &nbsp;
+  <a href="#privacy">Privacy</a> &nbsp; · &nbsp;
+  <a href="https://github.com/Bjarne0164/Duinlicht/issues">Probleem melden</a>
+</p>
 
-Met de schuifregelaar boven het rooster stel je de grootte van de miniaturen in. Klik op een foto voor de grote weergave en blader met de pijltjes. Met een rechtermuisklik kun je een foto bewaren, als favoriet markeren of als achtergrond instellen.
+Duinlicht brengt de achtergronden van Wallhaven naar je Mac. Zoek bijvoorbeeld op **noorderlicht**, bekijk de resultaten in het fotorooster en kies met één klik je nieuwe achtergrond. Je hebt geen account of API-sleutel nodig.
 
-- Zoek met ⌘F. Resultaten verschijnen in het fotorooster. Scroll omlaag om meer te laden. Een aantal Nederlandse zoektermen wordt vertaald naar het Engels.
-- De app vraagt uitsluitend SFW-resultaten op en controleert het label, de liggende oriëntatie en minimaal 3840 × 2160 pixels. De classificatie komt van Wallhaven.
-- Klik een miniatuur aan voor de grote voorvertoning. Met het hartje bewaar je een favoriet. Met ⌘S bewaar je een kopie. Met ⌘O voeg je lokale bestanden toe zonder ze te verplaatsen.
-- Open Instellingen met ⌘, voor automatisch wisselen, meerdere schermen en weergave. Sluit het venster om de app in de menubalk te laten draaien. Automatisch wisselen staat standaard uit en kiest uit favorieten of de vier eigen illustraties.
+## Vier duinlandschappen
 
-## Netwerk en rechten
+Deze vier illustraties staan ook offline voor je klaar. Klik op een landschap voor de volledige versie van 5120 × 2880 pixels.
 
-De [Wallhaven-API](https://www.whvn.cc/help/api) ontvangt zoektermen en filters zonder API-sleutel. De app wacht een halve seconde na het typen en doet maximaal 45 zoekverzoeken per minuut. Miniaturen en originelen komen rechtstreeks van Wallhaven. Eerdere favorieten en geschiedenis kunnen nog afbeeldingen bij hun oorspronkelijke aanbieders ophalen. Instellingen en de laatste 50 gebruikte achtergronden blijven lokaal. De app bewaart gedownloade originelen in `~/Library/Application Support/Duinlicht`.
+| [![Avondgloed](Docs/dune-0.jpg)](Assets/dune-0.png) | [![Zeebries](Docs/dune-1.jpg)](Assets/dune-1.png) | [![Maanlicht](Docs/dune-2.jpg)](Assets/dune-2.png) | [![Amber](Docs/dune-3.jpg)](Assets/dune-3.png) |
+|:---:|:---:|:---:|:---:|
+| Avondgloed | Zeebries | Maanlicht | Amber |
 
-De broncode en de eigen illustraties vallen onder de [MIT-licentie](LICENSE). Externe afbeeldingen zijn eigendom van hun makers en worden niet meegeleverd. Zie de [voorwaarden van Wallhaven](https://www.whvn.cc/terms). Duinlicht is onafhankelijk en gebaseerd op [Unsplash Wallpapers](https://github.com/soroushchehresa/unsplash-wallpapers). De oorspronkelijke licentietekst is behouden.
+## Installatie
 
-## Bouwen
-
-Gebruik op macOS 14 of hoger een recente Swift 6-toolchain met de macOS SDK. Getest op Apple Silicon met Swift 6.4. Voer in de projectmap uit
+Je hebt macOS 14 of hoger nodig, met Git, Swift 6 en de macOS SDK. De app is getest op Apple Silicon met Swift 6.4. Voer in Terminal de volgende opdrachten uit.
 
 ```sh
+git clone https://github.com/Bjarne0164/Duinlicht.git
+cd Duinlicht
 ./build.sh
 open Duinlicht.app
 ```
 
-Het script bouwt voor de architectuur van je Mac en ondertekent de app lokaal. Apple heeft deze lokale build niet genotariseerd. De PNG-bestanden staan in de repository. Je kunt ze opnieuw maken met `bash Tools/art.sh`.
+Het script bouwt de app voor jouw Mac en ondertekent die lokaal. Apple heeft deze build niet genotariseerd.
 
-## Tests
+## Bediening
+
+| Actie | Zo werkt het |
+|---|---|
+| Zoeken | Druk op **⌘F** en typ een zoekterm. Scroll verder om meer resultaten te laden. |
+| Bladeren | Klik op een miniatuur en gebruik de pijlen in de grote weergave. Met de schuifregelaar pas je het rooster aan. |
+| Favorieten bewaren | Klik op het hartje of gebruik het contextmenu van een miniatuur. |
+| Lokale foto’s toevoegen | Gebruik **⌘O**. De bestanden blijven op hun oorspronkelijke locatie. |
+| Een kopie bewaren | Gebruik **⌘S** en kies een map. |
+| Meerdere schermen instellen | Open de instellingen met **⌘,** en kies of de achtergrond op alle schermen verschijnt. |
+
+**Automatisch wisselen** staat standaard uit. Kies in de instellingen voor elk uur, dagelijks of wekelijks. Duinlicht kiest uit je favorieten. Zolang die lijst leeg is, gebruikt de app de vier duinlandschappen. Je kunt het venster sluiten en Duinlicht in de menubalk laten draaien.
+
+## Privacy
+
+De [Wallhaven-API](https://www.whvn.cc/help/api) ontvangt je zoekterm en filters. Duinlicht vertaalt enkele Nederlandse zoekwoorden naar het Engels en doet maximaal 45 zoekverzoeken per minuut. Alleen liggende afbeeldingen vanaf 3840 × 2160 met het SFW-label van Wallhaven komen in het rooster. Dat label is geen garantie voor de inhoud.
+
+Instellingen, favorieten en de laatste 50 gebruikte achtergronden blijven op je Mac. Gedownloade originelen staan in `~/Library/Application Support/Duinlicht`. Favorieten uit eerdere versies kunnen nog afbeeldingen bij hun oorspronkelijke aanbieders ophalen.
+
+<details>
+<summary><strong>Ontwikkeling en tests</strong></summary>
+
+Voer vanuit de projectmap de tests uit voor de lokale afbeeldingen, filters, sortering en verzoeklimiet.
 
 ```sh
 swiftc -swift-version 6 Model.swift Wallhaven.swift Tests/Checks.swift -o /tmp/duinlicht-tests
 /tmp/duinlicht-tests
 ```
+
+Met `bash Tools/art.sh` genereer je de oorspronkelijke appillustraties opnieuw. Het projectlogo is beschikbaar als [SVG](Docs/logo.svg) en [PNG](Docs/logo.png).
+
+</details>
+
+## Licentie
+
+De broncode en eigen illustraties vallen onder de [MIT-licentie](LICENSE). De afbeeldingen van Wallhaven blijven eigendom van hun makers en worden niet meegeleverd. Lees de [voorwaarden van Wallhaven](https://www.whvn.cc/terms) voor hergebruik.
+
+Duinlicht is een onafhankelijk project gebaseerd op [Unsplash Wallpapers](https://github.com/soroushchehresa/unsplash-wallpapers). De oorspronkelijke licentietekst is behouden.

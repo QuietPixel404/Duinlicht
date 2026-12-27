@@ -10,7 +10,7 @@
   <a href="#installatie">Installatie</a> &nbsp; · &nbsp;
   <a href="#bediening">Bediening</a> &nbsp; · &nbsp;
   <a href="#privacy">Privacy</a> &nbsp; · &nbsp;
-  <a href="https://github.com/Bjarne0164/Duinlicht/issues">Probleem melden</a>
+  <a href="https://github.com/QuietPixel/Duinlicht/issues">Probleem melden</a>
 </p>
 
 Duinlicht brengt de achtergronden van Wallhaven naar je Mac. Zoek bijvoorbeeld op **noorderlicht**, bekijk de resultaten in het fotorooster en kies met één klik je nieuwe achtergrond. Je hebt geen account of API-sleutel nodig.
@@ -28,7 +28,7 @@ Deze vier illustraties staan ook offline voor je klaar. Klik op een landschap vo
 Je hebt macOS 14 of hoger nodig, met Git, Swift 6 en de macOS SDK. De app is getest op Apple Silicon met Swift 6.4. Voer in Terminal de volgende opdrachten uit.
 
 ```sh
-git clone https://github.com/Bjarne0164/Duinlicht.git
+git clone https://github.com/QuietPixel/Duinlicht.git
 cd Duinlicht
 ./build.sh
 open Duinlicht.app

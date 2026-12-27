@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Docs/showcase.png" width="100%" alt="Illustration of the Duinlicht gallery on macOS, with Afterglow selected and four dune landscapes below.">
+  <img src="Docs/duinlicht-gallery-en.png" width="100%" alt="Illustration of the Duinlicht gallery on macOS, with Afterglow selected and four dune landscapes below.">
 </p>
 
 <h1 align="center">Duinlicht for macOS</h1>
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/QuietPixel404/Duinlicht/archive/refs/heads/main.zip"><img src="Docs/download.svg" width="220" height="44" alt="Download source (ZIP)"></a>
+  <a href="https://github.com/QuietPixel404/Duinlicht/archive/refs/heads/main.zip"><img src="Docs/download-en.svg" width="220" height="44" alt="Download source (ZIP)"></a>
 </p>
 
 <p align="center">

@@ -34,6 +34,19 @@ struct Photo: Codable, Identifiable, Hashable, Sendable {
 }
 
 struct ServiceError: LocalizedError {
+    static func message(_ error: Error, fallback: String) -> String {
+        if let service = error as? ServiceError { return service.reason }
+        if let network = error as? URLError {
+            switch network.code {
+            case .notConnectedToInternet: return "You’re offline. Check your internet connection."
+            case .timedOut: return "The request timed out. Please try again."
+            case .cannotDecodeContentData: return "This image could not be opened."
+            default: return "Could not reach the image provider. Please try again later."
+            }
+        }
+        if error is DecodingError { return "Wallhaven returned an unexpected response. Please try again later." }
+        return fallback
+    }
     let reason:String
     var errorDescription:String? { reason }
 }
@@ -62,7 +75,7 @@ enum Network {
             throw URLError(.badURL)
         }
         var request = URLRequest(url:url, timeoutInterval:25)
-        request.setValue("Duinlicht/3.2 (macOS wallpaper browser; Apple URLSession)",forHTTPHeaderField:"User-Agent")
+        request.setValue("Duinlicht/3.2.1 (macOS wallpaper browser; Apple URLSession)",forHTTPHeaderField:"User-Agent")
         let (data, response) = try await URLSession.shared.data(for:request)
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
             let status = (response as? HTTPURLResponse)?.statusCode ?? 0
@@ -151,7 +164,7 @@ enum Network {
                 guard !Task.isCancelled else { return }
                 pending = false
                 next = page
-                issue = error.localizedDescription
+                issue = ServiceError.message(error, fallback:"Could not load wallpapers. Please try again.")
             }
         }
     }
@@ -182,7 +195,15 @@ enum Network {
     static func restore(_ photo: Photo) -> Photo {
         if photo.group == "Duinlicht", let pick = Photo.picks.first(where: { $0.url.lastPathComponent == photo.url.lastPathComponent }) { return pick }
         let group = ["Op deze Mac":"On This Mac", "Geïmporteerd":"Imported"][photo.group] ?? photo.group
-        return Photo(title:photo.title,group:group,url:photo.url,credit:photo.credit == "Lokale foto" ? "Local photo" : photo.credit,link:photo.link,thumbnail:photo.thumbnail)
+        let titles = ["Bergmeer":"Mountain Lake", "Bergpanorama":"Mountain Panorama",
+            "Branding":"Surf", "In het bos":"In the Woods", "Sneeuwtoppen":"Snowy Peaks",
+            "Aan de kust":"By the Coast", "Zand":"Sand", "Noorderlicht":"Northern Lights",
+            "Het dal":"The Valley", "Door de kloof":"Through the Canyon", "Mist":"Mist",
+            "Ochtendlicht":"Morning Light", "Hoogland":"Highlands", "Zeezicht":"Sea View",
+            "Glas en staal":"Glass and Steel", "Sterrenhemel":"Starry Sky",
+            "Duinen":"Dunes", "Gletsjer":"Glacier", "Golfslag":"Waves", "Alpentoppen":"Alpine Peaks"]
+        let title = photo.url.host == "images.unsplash.com" ? titles[photo.title] ?? photo.title : photo.title
+        return Photo(title:title,group:group,url:photo.url,credit:photo.credit == "Lokale foto" ? "Local photo" : photo.credit,link:photo.link,thumbnail:photo.thumbnail)
     }
     func save(_ photos:[Photo],_ name:String) { UserDefaults.standard.set(try? JSONEncoder().encode(photos),forKey:name) }
     var items:[Photo] {
@@ -214,7 +235,7 @@ enum Network {
         Task {
             defer { busy = false }
             do { try await action() }
-            catch { message = error.localizedDescription }
+            catch { message = ServiceError.message(error, fallback:"Could not save or apply this wallpaper. Check the file and its permissions.") }
         }
     }
     func addPhotos() {
@@ -222,6 +243,7 @@ enum Network {
         panel.allowedContentTypes = [.jpeg,.png,.heic,.webP]
         panel.allowsMultipleSelection = true
         panel.directoryURL = URL.downloadsDirectory
+        panel.title = "Add Photos"
         panel.prompt = "Add"
         guard panel.runModal() == .OK else { return }
         for url in panel.urls.reversed() {
@@ -245,6 +267,9 @@ enum Network {
         var destination:URL?
         if export {
             let panel = NSSavePanel()
+            panel.title = "Save Wallpaper"
+            panel.prompt = "Save"
+            panel.nameFieldLabel = "Save As"
             panel.nameFieldStringValue = p.title.replacingOccurrences(of:"/",with:"-") + "." + (p.url.pathExtension.isEmpty ? "jpg" : p.url.pathExtension)
             guard panel.runModal() == .OK, let url = panel.url else { return }
             destination = url

@@ -7,12 +7,13 @@ import ServiceManagement
     var body: some Scene {
         Window("Duinlicht",id:"gallery") {
             Gallery(model:library)
+                .environment(\.locale, Locale(identifier:"en"))
                 .preferredColorScheme(library.scheme)
                 .onAppear { NSApp.activate(ignoringOtherApps:true) }
         }.defaultSize(width:1010,height:755)
         .windowToolbarStyle(.unified)
         MenuBarExtra("Duinlicht",systemImage:"photo.on.rectangle.angled") {
-            QuickMenu(model:library)
+            QuickMenu(model:library).environment(\.locale, Locale(identifier:"en"))
         }
     }
     init() {
@@ -241,7 +242,7 @@ struct Preferences: View {
                             else { try SMAppService.mainApp.unregister() }
                             login = SMAppService.mainApp.status == .enabled
                             errorText = enabled && !login ? "Check Login Items & Extensions in System Settings." : ""
-                        } catch { errorText = error.localizedDescription }
+                        } catch { errorText = "Could not update login settings. Check Login Items & Extensions in System Settings." }
                     }))
                     if !errorText.isEmpty { Text(errorText).foregroundStyle(.red) }
                 }

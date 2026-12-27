@@ -5,6 +5,9 @@ import Foundation
         precondition(Library.appearance("Donker") == "Dark" && Library.appearance("Licht") == "Light")
         let old = Photo(title:"Avondgloed",group:"Duinlicht",url:Photo.picks[0].url)
         precondition(Library.restore(old) == Photo.picks[0])
+        let favorite = Photo(title:"Bergmeer",group:"Natuur",url:URL(string:"https://images.unsplash.com/photo-example")!)
+        precondition(Library.restore(favorite).title == "Mountain Lake")
+        precondition(ServiceError.message(URLError(.timedOut),fallback:"").contains("timed out"))
         let photos = Photo.local + Photo.picks
         precondition(Photo.picks.count == 4)
         let decoded = try JSONDecoder().decode([Photo].self,from:JSONEncoder().encode(photos))

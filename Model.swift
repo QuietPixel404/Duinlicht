@@ -75,7 +75,7 @@ enum Network {
             throw URLError(.badURL)
         }
         var request = URLRequest(url:url, timeoutInterval:25)
-        request.setValue("Duinlicht/3.2.1 (macOS wallpaper browser; Apple URLSession)",forHTTPHeaderField:"User-Agent")
+        request.setValue("Duinlicht/4.0 (macOS wallpaper browser; Apple URLSession)",forHTTPHeaderField:"User-Agent")
         let (data, response) = try await URLSession.shared.data(for:request)
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
             let status = (response as? HTTPURLResponse)?.statusCode ?? 0
@@ -109,6 +109,7 @@ enum Network {
 }
 
 @MainActor @Observable final class Library {
+    var live = LiveEngine()
     var section = "Popular"
     var selected = Photo.picks[0]
     var favorites = read("favorites") { didSet { save(favorites,"favorites") } }
@@ -256,7 +257,7 @@ enum Network {
     }
     func markTime() { UserDefaults.standard.set(Date(),forKey:"lastChange") }
     func tick() {
-        guard interval > 0, !busy, let last = UserDefaults.standard.object(forKey:"lastChange") as? Date,
+        guard live.active == nil, interval > 0, !busy, let last = UserDefaults.standard.object(forKey:"lastChange") as? Date,
               Date().timeIntervalSince(last) >= Double(interval)*3600 else { return }
         let pool = favorites.isEmpty ? Photo.picks : favorites
         if let next = pool.filter({ $0 != history.first }).randomElement() ?? pool.first {
@@ -292,6 +293,7 @@ enum Network {
             for screen in NSScreen.screens.prefix(allScreens ? NSScreen.screens.count : 1) {
                 try NSWorkspace.shared.setDesktopImageURL(file,for:screen,options:[:])
             }
+            live.stop()
             markTime()
             history = Array(([p] + history.filter { $0 != p }).prefix(50))
             message = "Wallpaper set · " + p.title

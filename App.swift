@@ -32,6 +32,15 @@ struct QuickMenu: View {
     @Environment(\.openWindow) var open
     var body: some View {
         Button("Open Gallery") { open(id:"gallery"); NSApp.activate(ignoringOtherApps:true) }
+        Button("Open Live Studio") {
+            model.show("Live Studio")
+            open(id:"gallery")
+            NSApp.activate(ignoringOtherApps:true)
+        }
+        if model.live.active != nil {
+            Button(model.live.manual ? "Resume Live Wallpaper" : "Pause Live Wallpaper") { model.live.manual.toggle() }
+            Button("Stop Live Wallpaper") { model.live.stop() }
+        }
         Button("Random Wallpaper") {
             if let p = (model.favorites.isEmpty ? Photo.picks : model.favorites).randomElement() { model.apply(p) }
         }.disabled(model.busy)
@@ -90,6 +99,7 @@ struct Gallery: View {
         NavigationSplitView {
             List(selection:Binding<String?>(get:{model.filtering ? nil : model.section},set:{ if let name = $0 { model.show(name) } })) {
                 Section("Library") {
+                    row("Live Studio","waveform")
                     row("Duinlicht","sun.horizon")
                     row("On This Mac","desktopcomputer")
                     if !model.imported.isEmpty { row("Imported","photo.stack") }
@@ -118,7 +128,9 @@ struct Gallery: View {
                     .buttonStyle(.plain).keyboardShortcut(",").frame(maxWidth:.infinity,alignment:.leading).padding()
             }
         } detail: {
-            if model.online && model.items.isEmpty {
+            if model.section == "Live Studio" && !model.filtering {
+                LiveGallery(engine:model.live,allDisplays:model.allScreens)
+            } else if model.online && model.items.isEmpty {
                 if model.pending {
                     ProgressView("Loading Wallhaven…")
                 } else {
@@ -185,6 +197,7 @@ struct Gallery: View {
         .onAppear { if model.online && model.feed.isEmpty { model.refresh() } }
         .frame(minWidth:815,minHeight:580)
         .toolbar {
+            if model.section != "Live Studio" {
             Button("Add Photos",systemImage:"plus") { model.addPhotos() }.keyboardShortcut("o")
             HStack(spacing:8) {
                 Button("Search Photos",systemImage:"magnifyingglass") { searchFocus = true }
@@ -204,6 +217,7 @@ struct Gallery: View {
             }.disabled(model.items.count < 2)
             Button("Save As…",systemImage:"square.and.arrow.down") { model.apply(model.selected,export:true) }
                 .keyboardShortcut("s").disabled(model.items.isEmpty || model.busy)
+            }
         }
         .sheet(isPresented:$settings) { Preferences(model:model) }
         .safeAreaInset(edge:.bottom) {
@@ -256,12 +270,17 @@ struct Preferences: View {
                     }
                     Text("While Duinlicht is running, it rotates through your favorites. If you have none, it uses the built-in collection.").foregroundStyle(.secondary)
                 }
+                Section("Live Studio") {
+                    Toggle("Pause on battery",isOn:$model.live.batteryPause)
+                    Toggle("Pause for full-screen apps",isOn:$model.live.fullPause)
+                    Text("Desktop motion pauses when your Mac locks. Live playback takes priority over photo rotation.").foregroundStyle(.secondary)
+                }
                 Section("Wallpaper Source") {
                     Text("Wallhaven · 4K+ · SFW").font(.headline)
                     Text("Press ⌘F to search Wallhaven. Your search terms are sent to Wallhaven. Only landscape images of at least 3840 × 2160 are shown.").foregroundStyle(.secondary)
                 }
             }.formStyle(.grouped)
-        }.frame(width:490,height:490).preferredColorScheme(model.scheme)
+        }.frame(width:490,height:560).preferredColorScheme(model.scheme)
     }
 }
 private typealias LocalState<Value> = SwiftUI.State<Value>

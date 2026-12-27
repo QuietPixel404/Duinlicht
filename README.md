@@ -5,7 +5,7 @@
 <h1 align="center">Duinlicht for macOS</h1>
 
 <p align="center">
-  Find 4K wallpapers on Wallhaven, add your own photos, and let your Mac rotate through your favorites.
+  Bring your desktop to life with seven original animated landscapes, silent video loops, and 4K wallpapers from Wallhaven.
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="#installation">Installation</a> &nbsp; · &nbsp;
+  <a href="#live-studio">Live Studio</a> &nbsp; · &nbsp; <a href="#installation">Installation</a> &nbsp; · &nbsp;
   <a href="#gallery">5K gallery</a> &nbsp; · &nbsp;
   <a href="#keyboard-shortcuts">Keyboard shortcuts</a> &nbsp; · &nbsp;
   <a href="#faq">FAQ</a> &nbsp; · &nbsp;
@@ -29,6 +29,26 @@
 1. **Explore.** Search for *northern lights* and watch the results appear in the gallery. Scroll down for more, or browse Popular, Latest, and Random.
 2. **Preview.** Select a thumbnail and use the arrows to compare wallpapers. Click the heart to save a favorite or choose **Set as Wallpaper**.
 3. **Rotate.** Open **Settings** to change your wallpaper hourly, daily, or weekly. Close the window and Duinlicht will keep running in the menu bar.
+
+## Live Studio
+
+Open **Live Studio** in the sidebar. Hover over a scene to see it move, select it for a larger preview, then choose **Set Live Wallpaper**. Adjust **Motion** to slow down or speed up the built-in scenes. They are drawn on your Mac and work offline.
+
+| Scene | Motion |
+| --- | --- |
+| Afterglow | Warm light and drifting fireflies |
+| Sea Breeze | Layers of waves and rippling reflections |
+| Moonlight | A moving moon and twinkling stars |
+| Amber | Rolling bands of desert gold |
+| Petal Pass | Falling petals in front of a mountain |
+| Neon Quay | Rain and flickering city lights |
+| First Snow | Snowfall over a winter ridge |
+
+**Import Video** adds MP4 and MOV files supported by AVFoundation. Duinlicht loops the video track without audio. Keep the originals in place. Right-click a video to reveal it in Finder or remove it from the library.
+
+Live wallpapers run in a separate layer behind desktop icons while Duinlicht is open. Pause or stop them from the menu bar. Stopping or quitting reveals the regular wallpaper. Photo rotation waits while Live Studio is active.
+
+Desktop playback pauses when the display sleeps or the session locks. In **Settings**, you can also pause on battery or when a foreground app covers an entire screen. Both options are on by default. Full-screen detection uses window bounds and may vary by app. The studio preview has its own pause button.
 
 ## Installation
 
@@ -70,7 +90,7 @@ Four original landscapes come with Duinlicht and work offline. Select any image 
 | Shortcut | Action |
 | --- | --- |
 | <kbd>⌘</kbd> <kbd>F</kbd> | Search Wallhaven |
-| <kbd>⌘</kbd> <kbd>O</kbd> | Add local photos |
+| <kbd>⌘</kbd> <kbd>O</kbd> | Add photos, or import videos in Live Studio |
 | <kbd>⌘</kbd> <kbd>S</kbd> | Save a copy of the selected wallpaper |
 | <kbd>⌘</kbd> <kbd>,</kbd> | Open Settings |
 
@@ -112,9 +132,13 @@ Wallhaven receives your search terms and filters. Duinlicht translates a few com
 Run these commands from the project folder to check local previews, saved preferences, filters, sorting, and rate limiting.
 
 ```sh
-swiftc -swift-version 6 Model.swift Wallhaven.swift Tests/Checks.swift -o /tmp/duinlicht-tests
+swiftc -swift-version 6 Model.swift Wallhaven.swift Dunes.swift Live.swift LiveGallery.swift Tests/Checks.swift -o /tmp/duinlicht-tests
 /tmp/duinlicht-tests
+swiftc -swift-version 6 Model.swift Wallhaven.swift Dunes.swift Live.swift LiveGallery.swift Tests/LiveChecks.swift -o /tmp/duinlicht-live-tests
+/tmp/duinlicht-live-tests
 ```
+
+Pass local MP4 or MOV paths as arguments to the live tests to check video import.
 
 Run `bash Tools/art.sh` to regenerate the original app artwork. The project logo is available as [SVG](Docs/logo.svg) and [PNG](Docs/logo.png).
 

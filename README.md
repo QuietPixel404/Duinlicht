@@ -1,61 +1,110 @@
 <p align="center">
-  <img src="Docs/banner.svg" width="100%" alt="Duinlicht — Achtergronden voor macOS">
+  <img src="Docs/showcase.png" width="100%" alt="Duinlicht voor macOS. Illustratie van de galerij met Avondgloed als voorvertoning en vier duinlandschappen in het rooster.">
+</p>
+
+<h1 align="center">Duinlicht voor macOS</h1>
+
+<p align="center">
+  Zoek 4K-achtergronden op Wallhaven, voeg je eigen foto’s toe en laat je Mac wisselen tussen je favorieten.
 </p>
 
 <p align="center">
-  Gemaakt door <a href="https://github.com/QuietPixel404"><strong>QuietPixel</strong></a> &nbsp; · &nbsp; macOS 14+ &nbsp; · &nbsp; SwiftUI &nbsp; · &nbsp; Nederlands &nbsp; · &nbsp; <a href="LICENSE">MIT</a>
+  <a href="https://github.com/QuietPixel404/Duinlicht/archive/refs/heads/main.zip"><img src="Docs/download.svg" width="220" height="44" alt="Download broncode (ZIP)"></a>
+</p>
+
+<p align="center">
+  <strong>macOS 14+</strong> &nbsp; · &nbsp; SwiftUI &nbsp; · &nbsp; Nederlands &nbsp; · &nbsp; <a href="LICENSE">MIT</a> &nbsp; · &nbsp; Door <a href="https://github.com/QuietPixel404">QuietPixel</a>
 </p>
 
 <p align="center">
   <a href="#installatie">Installatie</a> &nbsp; · &nbsp;
-  <a href="#bediening">Bediening</a> &nbsp; · &nbsp;
-  <a href="#privacy">Privacy</a> &nbsp; · &nbsp;
+  <a href="#galerij">5K-galerij</a> &nbsp; · &nbsp;
+  <a href="#sneltoetsen">Sneltoetsen</a> &nbsp; · &nbsp;
+  <a href="#vragen">Veelgestelde vragen</a> &nbsp; · &nbsp;
   <a href="https://github.com/QuietPixel404/Duinlicht/issues">Probleem melden</a>
 </p>
 
-Duinlicht brengt de achtergronden van Wallhaven naar je Mac. Zoek bijvoorbeeld op **noorderlicht**, bekijk de resultaten in het fotorooster en kies met één klik je nieuwe achtergrond. Je hebt geen account of API-sleutel nodig.
+## Van zoekterm naar bureaublad
 
-## Vier duinlandschappen
-
-Deze vier illustraties staan ook offline voor je klaar. Klik op een landschap voor de volledige versie van 5120 × 2880 pixels.
-
-| [![Avondgloed](Docs/dune-0.jpg)](Assets/dune-0.png) | [![Zeebries](Docs/dune-1.jpg)](Assets/dune-1.png) | [![Maanlicht](Docs/dune-2.jpg)](Assets/dune-2.png) | [![Amber](Docs/dune-3.jpg)](Assets/dune-3.png) |
-|:---:|:---:|:---:|:---:|
-| Avondgloed | Zeebries | Maanlicht | Amber |
+1. **Ontdek.** Typ bijvoorbeeld **noorderlicht** in de zoekbalk. De foto’s verschijnen direct in het rooster. Scroll omlaag voor meer resultaten of blader door *Populair*, *Nieuwste* en *Willekeurig*.
+2. **Kies.** Klik op een miniatuur voor de grote voorvertoning. Blader met de pijltjes, bewaar je favorieten met het hartje of kies **Stel in als achtergrond**.
+3. **Laat Duinlicht wisselen.** Kies in **Instellingen** voor elk uur, dagelijks of wekelijks. Je kunt het venster sluiten. De app blijft in de menubalk draaien.
 
 ## Installatie
 
-Je hebt macOS 14 of hoger nodig, met Swift 6 en de macOS SDK. De app is getest op Apple Silicon met Swift 6.4.
+De download bevat de **broncode**. Je bouwt de app eenmalig op je eigen Mac met Swift 6 en de macOS SDK. Duinlicht is getest op Apple Silicon met Swift 6.4.
 
-1. Klik bovenaan deze pagina op **Code → Download ZIP**.
-2. Pak het zipbestand uit. Klik in Finder met de rechtermuisknop op de uitgepakte map en kies **Nieuwe Terminal bij map** onder **Voorzieningen**.
-3. Voer in dat venster de volgende opdrachten uit.
+1. [Download de ZIP](https://github.com/QuietPixel404/Duinlicht/archive/refs/heads/main.zip) en pak die uit.
+2. Klik in Finder met de rechtermuisknop op de uitgepakte map en kies **Voorzieningen → Nieuwe Terminal bij map**.
+3. Voer de volgende opdrachten uit.
 
 ```sh
 bash build.sh
 open Duinlicht.app
 ```
 
-Het script bouwt de app voor jouw Mac en ondertekent die lokaal. Apple heeft deze build niet genotariseerd.
+Je vindt **Duinlicht.app** daarna in de projectmap. Je kunt de app naar **Apps** slepen. Het script ondertekent de app lokaal. Apple heeft deze build niet genotariseerd.
 
-## Bediening
+<details>
+<summary><strong>Installeren met Git</strong></summary>
 
-| Actie | Zo werkt het |
-|---|---|
-| Zoeken | Druk op **⌘F** en typ een zoekterm. Scroll verder om meer resultaten te laden. |
-| Bladeren | Klik op een miniatuur en gebruik de pijlen in de grote weergave. Met de schuifregelaar pas je het rooster aan. |
-| Favorieten bewaren | Klik op het hartje of gebruik het contextmenu van een miniatuur. |
-| Lokale foto’s toevoegen | Gebruik **⌘O**. De bestanden blijven op hun oorspronkelijke locatie. |
-| Een kopie bewaren | Gebruik **⌘S** en kies een map. |
-| Meerdere schermen instellen | Open de instellingen met **⌘,** en kies of de achtergrond op alle schermen verschijnt. |
+```sh
+git clone https://github.com/QuietPixel404/Duinlicht.git
+cd Duinlicht
+bash build.sh
+open Duinlicht.app
+```
 
-**Automatisch wisselen** staat standaard uit. Kies in de instellingen voor elk uur, dagelijks of wekelijks. Duinlicht kiest uit je favorieten. Zolang die lijst leeg is, gebruikt de app de vier duinlandschappen. Je kunt het venster sluiten en Duinlicht in de menubalk laten draaien.
+</details>
 
-## Privacy
+## Galerij
 
-De [Wallhaven-API](https://www.whvn.cc/help/api) ontvangt je zoekterm en filters. Duinlicht vertaalt enkele Nederlandse zoekwoorden naar het Engels en doet maximaal 45 zoekverzoeken per minuut. Alleen liggende afbeeldingen vanaf 3840 × 2160 met het SFW-label van Wallhaven komen in het rooster. Dat label is geen garantie voor de inhoud.
+Vier duinlandschappen, speciaal voor Duinlicht gemaakt. Klik op een afbeelding om de **5K-versie** te openen. Je kunt ze ook zonder internet gebruiken.
 
-Instellingen, favorieten en de laatste 50 gebruikte achtergronden blijven op je Mac. Gedownloade originelen staan in `~/Library/Application Support/Duinlicht`. Favorieten uit eerdere versies kunnen nog afbeeldingen bij hun oorspronkelijke aanbieders ophalen.
+| [![Avondgloed](Docs/dune-0.jpg)](Assets/dune-0.png) | [![Zeebries](Docs/dune-1.jpg)](Assets/dune-1.png) | [![Maanlicht](Docs/dune-2.jpg)](Assets/dune-2.png) | [![Amber](Docs/dune-3.jpg)](Assets/dune-3.png) |
+|:---:|:---:|:---:|:---:|
+| Avondgloed | Zeebries | Maanlicht | Amber |
+
+## Sneltoetsen
+
+| Toetsen | Actie |
+| --- | --- |
+| <kbd>⌘</kbd> <kbd>F</kbd> | Zoeken op Wallhaven |
+| <kbd>⌘</kbd> <kbd>O</kbd> | Lokale foto’s toevoegen |
+| <kbd>⌘</kbd> <kbd>S</kbd> | De geselecteerde afbeelding bewaren |
+| <kbd>⌘</kbd> <kbd>,</kbd> | Instellingen openen |
+
+## Vragen
+
+<details>
+<summary><strong>Heb ik een account of API-sleutel nodig?</strong></summary>
+
+Nee. Duinlicht zoekt zonder account via de [Wallhaven-API](https://www.whvn.cc/help/api). De app toont alleen liggende afbeeldingen vanaf 3840 × 2160 pixels met het SFW-label van Wallhaven. Dit label biedt geen garantie voor de inhoud. Probeer een Engelse zoekterm als je weinig resultaten ziet.
+
+</details>
+
+<details>
+<summary><strong>Hoe gebruik ik meerdere beeldschermen?</strong></summary>
+
+Schakel in **Instellingen** de optie **Gebruik alle beeldschermen** in. De volgende achtergrond verschijnt dan op al je aangesloten schermen.
+
+</details>
+
+<details>
+<summary><strong>Welke achtergrond kiest Duinlicht automatisch?</strong></summary>
+
+Automatisch wisselen staat standaard uit. Als je het inschakelt, kiest Duinlicht uit je favorieten. Heb je nog geen favorieten, dan gebruikt de app de vier duinlandschappen.
+
+</details>
+
+<details>
+<summary><strong>Welke gegevens blijven op mijn Mac?</strong></summary>
+
+Instellingen, favorieten en de geschiedenis van maximaal 50 achtergronden blijven lokaal. Eigen foto’s blijven op hun oorspronkelijke locatie. Duinlicht bewaart gedownloade originelen in `~/Library/Application Support/Duinlicht`.
+
+Wallhaven ontvangt je zoekterm en filters. Duinlicht vertaalt enkele Nederlandse zoekwoorden naar het Engels en doet maximaal 45 zoekverzoeken per minuut. Miniaturen en originelen komen rechtstreeks van Wallhaven. Oude favorieten kunnen nog verbinding maken met hun oorspronkelijke aanbieder.
+
+</details>
 
 <details>
 <summary><strong>Ontwikkeling en tests</strong></summary>

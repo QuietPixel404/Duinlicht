@@ -2,6 +2,9 @@ import Foundation
 
 @main struct Checks {
     static func main() async throws {
+        precondition(Library.appearance("Donker") == "Dark" && Library.appearance("Licht") == "Light")
+        let old = Photo(title:"Avondgloed",group:"Duinlicht",url:Photo.picks[0].url)
+        precondition(Library.restore(old) == Photo.picks[0])
         let photos = Photo.local + Photo.picks
         precondition(Photo.picks.count == 4)
         let decoded = try JSONDecoder().decode([Photo].self,from:JSONEncoder().encode(photos))
@@ -27,7 +30,7 @@ import Foundation
             let invalid = try decode(fixture.replacingOccurrences(of:from,with:to))
             precondition(invalid == nil)
         }
-        for (section,sort) in [("Populair","toplist"),("Nieuwste","date_added"),("Willekeurig","random"),("Bergen","relevance")] {
+        for (section,sort) in [("Popular","toplist"),("Latest","date_added"),("Random","random"),("Mountains","relevance")] {
             let url = Wallhaven.address("",section:section,page:2,seed:"abc123")
             let params = URLComponents(url:url,resolvingAgainstBaseURL:false)!.queryItems!
             precondition(params.contains(.init(name:"sorting",value:sort)))
@@ -35,7 +38,7 @@ import Foundation
             precondition(params.contains(.init(name:"atleast",value:"3840x2160")))
             precondition(params.contains(.init(name:"seed",value:"abc123")) == (sort == "random"))
         }
-        let search = Wallhaven.address(" Bergen ",section:"Populair",page:1,seed:nil)
+        let search = Wallhaven.address(" Bergen ",section:"Popular",page:1,seed:nil)
         precondition(search.query!.contains("q=mountains"))
         let limiter = Wallhaven.Limit()
         for _ in 1...45 { try await limiter.check() }

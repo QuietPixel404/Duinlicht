@@ -12,7 +12,7 @@ struct Photo: Codable, Identifiable, Hashable, Sendable {
     var thumbnail: URL?
     var id: String { url.absoluteString }
 
-    static let picks = ["Avondgloed","Zeebries","Maanlicht","Amber"].enumerated().compactMap { i, name -> Photo? in
+    static let picks = ["Afterglow","Sea Breeze","Moonlight","Amber"].enumerated().compactMap { i, name -> Photo? in
         let file = "dune-\(i)"
         let url = Bundle.main.url(forResource:file,withExtension:"png") ??
             URL(fileURLWithPath:FileManager.default.currentDirectoryPath).appending(path:"Assets/\(file).png")
@@ -23,7 +23,7 @@ struct Photo: Codable, Identifiable, Hashable, Sendable {
         at: URL(fileURLWithPath: "/System/Library/Desktop Pictures"), includingPropertiesForKeys: nil)) ?? [])
         .filter { ["heic","jpg","png"].contains($0.pathExtension.lowercased()) }
         .sorted { $0.lastPathComponent < $1.lastPathComponent }
-        .map { Photo(title: $0.deletingPathExtension().lastPathComponent, group:"Op deze Mac", url:$0, credit:"Apple") }
+        .map { Photo(title: $0.deletingPathExtension().lastPathComponent, group:"On This Mac", url:$0, credit:"Apple") }
 
     func source(width:Int) -> URL {
         if url.host == "w.wallhaven.cc" { return width < 1000 ? thumbnail ?? url : url }
@@ -41,11 +41,11 @@ struct ServiceError: LocalizedError {
 struct Topic: Identifiable {
     let id, symbol, term:String
     static let all = [
-        Topic(id:"Natuur",symbol:"leaf",term:"nature"),
-        Topic(id:"Bergen",symbol:"mountain.2",term:"mountains"),
-        Topic(id:"Oceanen",symbol:"water.waves",term:"ocean"),
-        Topic(id:"Architectuur",symbol:"building.2",term:"architecture"),
-        Topic(id:"Minimalisme",symbol:"circle.lefthalf.filled",term:"minimalism")
+        Topic(id:"Nature",symbol:"leaf",term:"nature"),
+        Topic(id:"Mountains",symbol:"mountain.2",term:"mountains"),
+        Topic(id:"Oceans",symbol:"water.waves",term:"ocean"),
+        Topic(id:"Architecture",symbol:"building.2",term:"architecture"),
+        Topic(id:"Minimalism",symbol:"circle.lefthalf.filled",term:"minimalism")
     ]
 }
 
@@ -62,11 +62,11 @@ enum Network {
             throw URLError(.badURL)
         }
         var request = URLRequest(url:url, timeoutInterval:25)
-        request.setValue("Duinlicht/3.0 (macOS wallpaper browser; Apple URLSession)",forHTTPHeaderField:"User-Agent")
+        request.setValue("Duinlicht/3.2 (macOS wallpaper browser; Apple URLSession)",forHTTPHeaderField:"User-Agent")
         let (data, response) = try await URLSession.shared.data(for:request)
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
             let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-            let detail = status == 429 ? "Wallhaven is tijdelijk begrensd. Wacht een minuut." : "Probeer het later opnieuw."
+            let detail = status == 429 ? "Wallhaven’s request limit has been reached. Try again in a minute." : "Please try again later."
             throw ServiceError(reason:"(HTTP \(status)) · " + detail)
         }
         return data
@@ -96,7 +96,7 @@ enum Network {
 }
 
 @MainActor @Observable final class Library {
-    var section = "Populair"
+    var section = "Popular"
     var selected = Photo.picks[0]
     var favorites = read("favorites") { didSet { save(favorites,"favorites") } }
     var history = read("history") { didSet { save(history,"history") } }
@@ -105,9 +105,9 @@ enum Network {
     var message = ""
     var query = ""
     var filtering:Bool { !query.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty }
-    var heading:String { filtering ? "Zoekresultaten" : section }
+    var heading:String { filtering ? "Search Results" : section }
     var online:Bool {
-        filtering || ["Populair","Nieuwste","Willekeurig"].contains(section) || Topic.all.contains { $0.id == section }
+        filtering || ["Popular","Latest","Random"].contains(section) || Topic.all.contains { $0.id == section }
     }
     var feed:[Photo] = []
     var pending = false
@@ -145,7 +145,7 @@ enum Network {
                 pending = false
                 if batch.isEmpty, let next {
                     if feed.isEmpty && next <= 3 { load(next) }
-                    else { issue = "Geen nieuwe liggende 4K-foto’s op deze pagina." }
+                    else { issue = "No new 4K landscape images on this page." }
                 }
             } catch {
                 guard !Task.isCancelled else { return }
@@ -164,23 +164,35 @@ enum Network {
     var allScreens = UserDefaults.standard.bool(forKey:"allScreens") {
         didSet { UserDefaults.standard.set(allScreens,forKey:"allScreens") }
     }
-    var theme = UserDefaults.standard.string(forKey:"theme") ?? "Systeem" {
+    static func appearance(_ value:String?) -> String {
+        switch value {
+        case "Licht", "Light": "Light"
+        case "Donker", "Dark": "Dark"
+        default: "System"
+        }
+    }
+    var theme = appearance(UserDefaults.standard.string(forKey:"theme")) {
         didSet { UserDefaults.standard.set(theme,forKey:"theme") }
     }
-    var scheme: ColorScheme? { theme == "Licht" ? .light : theme == "Donker" ? .dark : nil }
+    var scheme: ColorScheme? { theme == "Light" ? .light : theme == "Dark" ? .dark : nil }
     static func read(_ name:String) -> [Photo] {
         guard let data = UserDefaults.standard.data(forKey:name) else { return [] }
-        return (try? JSONDecoder().decode([Photo].self,from:data)) ?? []
+        return ((try? JSONDecoder().decode([Photo].self,from:data)) ?? []).map(restore)
+    }
+    static func restore(_ photo: Photo) -> Photo {
+        if photo.group == "Duinlicht", let pick = Photo.picks.first(where: { $0.url.lastPathComponent == photo.url.lastPathComponent }) { return pick }
+        let group = ["Op deze Mac":"On This Mac", "Geïmporteerd":"Imported"][photo.group] ?? photo.group
+        return Photo(title:photo.title,group:group,url:photo.url,credit:photo.credit == "Lokale foto" ? "Local photo" : photo.credit,link:photo.link,thumbnail:photo.thumbnail)
     }
     func save(_ photos:[Photo],_ name:String) { UserDefaults.standard.set(try? JSONEncoder().encode(photos),forKey:name) }
     var items:[Photo] {
         if online { return feed }
         return switch section {
-        case "Op deze Mac": Photo.local
+        case "On This Mac": Photo.local
         case "Duinlicht": Photo.picks
-        case "Favorieten": favorites
-        case "Geschiedenis": history
-        case "Geïmporteerd": imported
+        case "Favorites": favorites
+        case "History": history
+        case "Imported": imported
         default: []
         }
     }
@@ -192,7 +204,7 @@ enum Network {
     func toggle(_ p:Photo) {
         if favorites.contains(p) {
             favorites.removeAll { $0 == p }
-            if !filtering, section == "Favorieten", let first = items.first { selected = first }
+            if !filtering, section == "Favorites", let first = items.first { selected = first }
         } else { favorites.insert(p,at:0) }
     }
     func run(_ action:@escaping @MainActor () async throws -> Void) {
@@ -210,15 +222,15 @@ enum Network {
         panel.allowedContentTypes = [.jpeg,.png,.heic,.webP]
         panel.allowsMultipleSelection = true
         panel.directoryURL = URL.downloadsDirectory
-        panel.prompt = "Voeg toe"
+        panel.prompt = "Add"
         guard panel.runModal() == .OK else { return }
         for url in panel.urls.reversed() {
             guard CGImageSourceCreateWithURL(url as CFURL,nil) != nil else { continue }
             imported.removeAll { $0.url == url }
             imported.insert(Photo(title:url.deletingPathExtension().lastPathComponent,
-                                  group:"Geïmporteerd",url:url,credit:"Lokale foto"),at:0)
+                                  group:"Imported",url:url,credit:"Local photo"),at:0)
         }
-        show("Geïmporteerd")
+        show("Imported")
     }
     func markTime() { UserDefaults.standard.set(Date(),forKey:"lastChange") }
     func tick() {
@@ -249,7 +261,7 @@ enum Network {
             }
             if let destination {
                 try Data(contentsOf:file).write(to:destination,options:.atomic)
-                message = "Bewaard in " + destination.deletingLastPathComponent().lastPathComponent
+                message = "Saved to " + destination.deletingLastPathComponent().lastPathComponent
                 return
             }
             for screen in NSScreen.screens.prefix(allScreens ? NSScreen.screens.count : 1) {
@@ -257,7 +269,7 @@ enum Network {
             }
             markTime()
             history = Array(([p] + history.filter { $0 != p }).prefix(50))
-            message = "Achtergrond ingesteld · " + p.title
+            message = "Wallpaper set · " + p.title
         }
     }
 }

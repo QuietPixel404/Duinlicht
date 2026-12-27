@@ -30,13 +30,13 @@ struct QuickMenu: View {
     let model:Library
     @Environment(\.openWindow) var open
     var body: some View {
-        Button("Open galerij") { open(id:"gallery"); NSApp.activate(ignoringOtherApps:true) }
-        Button("Willekeurige achtergrond") {
+        Button("Open Gallery") { open(id:"gallery"); NSApp.activate(ignoringOtherApps:true) }
+        Button("Random Wallpaper") {
             if let p = (model.favorites.isEmpty ? Photo.picks : model.favorites).randomElement() { model.apply(p) }
         }.disabled(model.busy)
         if !model.message.isEmpty { Text(model.message) }
         Divider()
-        Button("Stop Duinlicht") { NSApp.terminate(nil) }.keyboardShortcut("q")
+        Button("Quit Duinlicht") { NSApp.terminate(nil) }.keyboardShortcut("q")
     }
 }
 
@@ -53,7 +53,7 @@ struct PreviewImage: View {
                     Image(decorative:image,scale:1).resizable().scaledToFill()
                 } else if failed {
                     if width > 500 {
-                        Button("Opnieuw laden",systemImage:"arrow.clockwise") { retry += 1 }
+                        Button("Try Again",systemImage:"arrow.clockwise") { retry += 1 }
                     } else { Image(systemName:"icloud.slash") }
                 } else { ProgressView().controlSize(.small) }
             }.clipped()
@@ -74,9 +74,9 @@ struct Gallery: View {
     @FocusState private var searchFocus: Bool
     @AppStorage("tileWidth") private var tileWidth = 160.0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    private let colors:[String:Color] = ["Populair":.orange,"Nieuwste":.blue,"Willekeurig":.purple,
-        "Favorieten":.pink,"Natuur":.green,"Oceanen":.cyan,"Bergen":.teal,"Duinlicht":.orange,
-        "Architectuur":.indigo,"Minimalisme":.mint,"Geschiedenis":.secondary]
+    private let colors:[String:Color] = ["Popular":.orange,"Latest":.blue,"Random":.purple,
+        "Favorites":.pink,"Nature":.green,"Oceans":.cyan,"Mountains":.teal,"Duinlicht":.orange,
+        "Architecture":.indigo,"Minimalism":.mint,"History":.secondary]
     func row(_ title:String,_ symbol:String) -> some View {
         Label {
             Text(title)
@@ -88,19 +88,19 @@ struct Gallery: View {
     var body: some View {
         NavigationSplitView {
             List(selection:Binding<String?>(get:{model.filtering ? nil : model.section},set:{ if let name = $0 { model.show(name) } })) {
-                Section("Bibliotheek") {
+                Section("Library") {
                     row("Duinlicht","sun.horizon")
-                    row("Op deze Mac","desktopcomputer")
-                    if !model.imported.isEmpty { row("Geïmporteerd","photo.stack") }
-                    row("Favorieten","heart").badge(model.favorites.count)
-                    row("Geschiedenis","clock")
+                    row("On This Mac","desktopcomputer")
+                    if !model.imported.isEmpty { row("Imported","photo.stack") }
+                    row("Favorites","heart").badge(model.favorites.count)
+                    row("History","clock")
                 }
                 Section("Wallhaven") {
-                    row("Populair","flame")
-                    row("Nieuwste","clock.badge.checkmark")
-                    row("Willekeurig","shuffle")
+                    row("Popular","flame")
+                    row("Latest","clock.badge.checkmark")
+                    row("Random","shuffle")
                 }
-                Section("Categorieën") {
+                Section("Categories") {
                     ForEach(Topic.all) { topic in row(topic.id,topic.symbol) }
                 }
 
@@ -113,25 +113,25 @@ struct Gallery: View {
                 }.padding(.horizontal,12).padding(.bottom,5)
             }
             .safeAreaInset(edge:.bottom) {
-                Button("Instellingen",systemImage:"gearshape") { settings = true }
+                Button("Settings",systemImage:"gearshape") { settings = true }
                     .buttonStyle(.plain).keyboardShortcut(",").frame(maxWidth:.infinity,alignment:.leading).padding()
             }
         } detail: {
             if model.online && model.items.isEmpty {
                 if model.pending {
-                    ProgressView("Wallhaven laden…")
+                    ProgressView("Loading Wallhaven…")
                 } else {
                     ContentUnavailableView {
-                        Label(model.issue.isEmpty ? "Geen resultaten" : "Wallhaven",systemImage:"magnifyingglass")
+                        Label(model.issue.isEmpty ? "No results" : "Wallhaven",systemImage:"magnifyingglass")
                     } description: {
-                        Text(model.issue.isEmpty ? "Probeer een andere zoekterm. Alleen liggende SFW-afbeeldingen vanaf 4K worden getoond." : model.issue)
+                        Text(model.issue.isEmpty ? "Try another search. Only landscape images rated SFW at 4K or higher are shown." : model.issue)
                     } actions: {
-                        Button("Opnieuw laden") { model.load(model.next ?? 1) }
+                        Button("Try Again") { model.load(model.next ?? 1) }
                     }
                 }
             } else if model.items.isEmpty {
-                ContentUnavailableView(model.section,systemImage:model.section == "Favorieten" ? "heart" : "photo",
-                    description:Text(model.section == "Geschiedenis" ? "Hier zie je eerder ingestelde achtergronden." : "Kies een foto en klik op het hartje om hem te bewaren."))
+                ContentUnavailableView(model.section,systemImage:model.section == "Favorites" ? "heart" : "photo",
+                    description:Text(model.section == "History" ? "Wallpapers you’ve used will appear here." : "Click the heart on a wallpaper to save it here."))
             } else {
                 ScrollViewReader { reader in
                 ScrollView {
@@ -143,13 +143,13 @@ struct Gallery: View {
                             Spacer()
                             if model.online {
                                 Text("4K+  ·  SFW").font(.caption.weight(.medium)).foregroundStyle(.secondary)
-                                Button("Vernieuw",systemImage:"arrow.clockwise") { model.refresh() }
-                                    .labelStyle(.iconOnly).buttonStyle(.borderless).help("Vernieuw")
+                                Button("Refresh",systemImage:"arrow.clockwise") { model.refresh() }
+                                    .labelStyle(.iconOnly).buttonStyle(.borderless).help("Refresh")
                                 Divider().frame(height:15).padding(.horizontal,3)
                             }
                             Image(systemName:"square.grid.3x3").foregroundStyle(.secondary)
                             Slider(value:$tileWidth,in:115...245,step:5).frame(width:85)
-                                .controlSize(.small).accessibilityLabel("Grootte van miniaturen")
+                                .controlSize(.small).accessibilityLabel("Thumbnail size")
                             Image(systemName:"square.grid.2x2").foregroundStyle(.secondary)
                         }
                         LazyVGrid(columns:[GridItem(.adaptive(minimum:tileWidth),spacing:14)],spacing:14) {
@@ -172,7 +172,7 @@ struct Gallery: View {
                             if !model.issue.isEmpty { Text(model.issue).foregroundStyle(.secondary) }
                             if model.pending { ProgressView().frame(maxWidth:.infinity) }
                             else if let next = model.next {
-                                Button("Meer laden") { model.load(next) }.frame(maxWidth:.infinity)
+                                Button("Load More") { model.load(next) }.frame(maxWidth:.infinity)
                             }
                         }
                     }.padding(24)
@@ -180,28 +180,28 @@ struct Gallery: View {
                 }
             }
         }
-        .navigationTitle(model.filtering ? "Zoeken" : model.heading)
+        .navigationTitle(model.filtering ? "Search" : model.heading)
         .onAppear { if model.online && model.feed.isEmpty { model.refresh() } }
         .frame(minWidth:815,minHeight:580)
         .toolbar {
-            Button("Foto’s toevoegen",systemImage:"plus") { model.addPhotos() }.keyboardShortcut("o")
+            Button("Add Photos",systemImage:"plus") { model.addPhotos() }.keyboardShortcut("o")
             HStack(spacing:8) {
-                Button("Zoek foto’s",systemImage:"magnifyingglass") { searchFocus = true }
+                Button("Search Photos",systemImage:"magnifyingglass") { searchFocus = true }
                     .keyboardShortcut("f").labelStyle(.iconOnly).buttonStyle(.plain)
-                TextField("Zoek op Wallhaven",text:Binding(get:{model.query},set:{ model.query = $0; model.refresh() }))
+                TextField("Search Wallhaven",text:Binding(get:{model.query},set:{ model.query = $0; model.refresh() }))
                     .focused($searchFocus).textFieldStyle(.plain).frame(width:185)
                     .onExitCommand { model.query = ""; model.refresh(); searchFocus = false }
                 if !model.query.isEmpty {
-                    Button("Wis zoekopdracht",systemImage:"xmark.circle.fill") { model.query = ""; model.refresh() }
+                    Button("Clear Search",systemImage:"xmark.circle.fill") { model.query = ""; model.refresh() }
                         .buttonStyle(.plain).labelStyle(.iconOnly)
                 }
             }.padding(.horizontal,10).padding(.vertical,6)
                 .background(.quaternary.opacity(0.55),in:Capsule())
                 .overlay { Capsule().strokeBorder(searchFocus ? Color.accentColor.opacity(0.75) : .clear,lineWidth:1.5) }
-            Button("Verras me",systemImage:"shuffle") {
+            Button("Surprise Me",systemImage:"shuffle") {
                 if let p = model.items.filter({$0 != model.selected}).randomElement() { model.selected = p }
             }.disabled(model.items.count < 2)
-            Button("Bewaar als…",systemImage:"square.and.arrow.down") { model.apply(model.selected,export:true) }
+            Button("Save As…",systemImage:"square.and.arrow.down") { model.apply(model.selected,export:true) }
                 .keyboardShortcut("s").disabled(model.items.isEmpty || model.busy)
         }
         .sheet(isPresented:$settings) { Preferences(model:model) }
@@ -211,7 +211,7 @@ struct Gallery: View {
                 HStack {
                     Text(model.message)
                     Spacer()
-                    Button("Sluit",systemImage:"xmark.circle.fill") { model.message = "" }.labelStyle(.iconOnly).buttonStyle(.plain)
+                    Button("Dismiss",systemImage:"xmark.circle.fill") { model.message = "" }.labelStyle(.iconOnly).buttonStyle(.plain)
                 }.padding().background(.bar)
             }
         }
@@ -226,38 +226,38 @@ struct Preferences: View {
     var body: some View {
         VStack {
             HStack {
-                Text("Instellingen").font(.title2.bold())
+                Text("Settings").font(.title2.bold())
                 Spacer()
-                Button("Gereed") { dismiss() }.keyboardShortcut(.defaultAction)
+                Button("Done") { dismiss() }.keyboardShortcut(.defaultAction)
             }.padding([.horizontal,.top],20)
             Form {
                 Section {
-                    Picker("Weergave",selection:$model.theme) {
-                        ForEach(["Systeem","Licht","Donker"],id:\.self) { Text($0) }
+                    Picker("Appearance",selection:$model.theme) {
+                        ForEach(["System","Light","Dark"],id:\.self) { Text($0) }
                     }.pickerStyle(.segmented)
-                    Toggle("Open bij inloggen",isOn:Binding(get:{login},set:{ enabled in
+                    Toggle("Open at Login",isOn:Binding(get:{login},set:{ enabled in
                         do {
                             if enabled { try SMAppService.mainApp.register() }
                             else { try SMAppService.mainApp.unregister() }
                             login = SMAppService.mainApp.status == .enabled
-                            errorText = enabled && !login ? "Controleer Inloggen en extensies in Systeeminstellingen." : ""
+                            errorText = enabled && !login ? "Check Login Items & Extensions in System Settings." : ""
                         } catch { errorText = error.localizedDescription }
                     }))
                     if !errorText.isEmpty { Text(errorText).foregroundStyle(.red) }
                 }
                 Section {
-                    Toggle("Gebruik alle beeldschermen",isOn:$model.allScreens)
-                    Picker("Wissel automatisch",selection:$model.interval) {
-                        Text("Nooit").tag(0)
-                        Text("Elk uur").tag(1)
-                        Text("Dagelijks").tag(24)
-                        Text("Wekelijks").tag(168)
+                    Toggle("Use all displays",isOn:$model.allScreens)
+                    Picker("Change wallpaper",selection:$model.interval) {
+                        Text("Never").tag(0)
+                        Text("Hourly").tag(1)
+                        Text("Daily").tag(24)
+                        Text("Weekly").tag(168)
                     }
-                    Text("Zolang de app draait, kiest hij uit je favorieten. Zonder favorieten gebruikt hij de collectie Duinlicht.").foregroundStyle(.secondary)
+                    Text("While Duinlicht is running, it rotates through your favorites. If you have none, it uses the built-in collection.").foregroundStyle(.secondary)
                 }
-                Section("Fotobron") {
+                Section("Wallpaper Source") {
                     Text("Wallhaven · 4K+ · SFW").font(.headline)
-                    Text("Zoek met ⌘F. Wallhaven ontvangt je zoekterm. Probeer ook Engelse woorden. Alleen liggende afbeeldingen vanaf 3840 × 2160 worden getoond.").foregroundStyle(.secondary)
+                    Text("Press ⌘F to search Wallhaven. Your search terms are sent to Wallhaven. Only landscape images of at least 3840 × 2160 are shown.").foregroundStyle(.secondary)
                 }
             }.formStyle(.grouped)
         }.frame(width:490,height:490).preferredColorScheme(model.scheme)

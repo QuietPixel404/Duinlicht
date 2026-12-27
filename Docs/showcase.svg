@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1200 795" role="img" aria-label="Duinlicht voor macOS, illustratie van de galerij">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1200 795" role="img" aria-label="Duinlicht for macOS, gallery illustration">
 <defs>
 <linearGradient id="sky" x2=".28" y2="1"><stop stop-color="#151733"/><stop offset=".5" stop-color="#583f7e"/><stop offset=".84" stop-color="#e47c86"/><stop offset="1" stop-color="#fdba87"/></linearGradient>
 <linearGradient id="sidebar" x2=".6" y2="1"><stop stop-color="#2a293c"/><stop offset="1" stop-color="#3b2b3d"/></linearGradient>
@@ -201,7 +201,7 @@
 <text x="336" y="187" font-size="18" fill="white" font-weight="700" text-anchor="start">Duinlicht</text>
 <rect x="758" y="164" width="258" height="33" rx="16" fill="#424247" opacity="1"/>
 <g stroke="#c4c4cd" stroke-width="2" fill="none"><circle cx="777" cy="179" r="6"/><path d="M781 183l6 6M727 173v15m-7-7.5h14M1058 171v14m-6-6 6 6 6-6m-15 4v7h18v-7"/></g>
-<text x="799" y="186" font-size="14" fill="#dddddf" font-weight="400" text-anchor="start">Zoek op Wallhaven</text>
+<text x="799" y="186" font-size="14" fill="#dddddf" font-weight="400" text-anchor="start">Search Wallhaven</text>
 <g transform="translate(116 207) scale(.12)"><defs>
 <linearGradient id="ilogosky" x2="0.2" y2="1"><stop stop-color="#272051"/><stop offset=".42" stop-color="#9963ae"/><stop offset=".78" stop-color="#ff866c"/><stop offset="1" stop-color="#ffda8b"/></linearGradient>
 <linearGradient id="isand" x2="1" y2=".25"><stop stop-color="#fff5c3"/><stop offset=".5" stop-color="#ffb562"/><stop offset="1" stop-color="#fd706e"/></linearGradient>
@@ -220,35 +220,35 @@
 <path fill="#ffb77a" d="M0 239C86 222 128 151 262 155C147 159 88 236 0 249Z"/>
 </g></g>
 <text x="156" y="229" font-size="18" fill="white" font-weight="700" text-anchor="start">Duinlicht</text>
-<text x="115" y="266" font-size="13" fill="#c0b9cc" font-weight="700" text-anchor="start">Bibliotheek</text>
+<text x="115" y="266" font-size="13" fill="#c0b9cc" font-weight="700" text-anchor="start">Library</text>
 <rect x="105" y="274" width="197" height="28" rx="8" fill="#1775e9" opacity="1"/>
 <path transform="translate(117 280)" d="M1 14h18M3 11h14M5 11a5 5 0 0 1 10 0M10 1v2M2 4l2 2M18 4l-2 2" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
 <text x="149" y="294" font-size="15" fill="#fcf9ff" font-weight="700" text-anchor="start">Duinlicht</text>
 <path transform="translate(117 309)" d="M2 2h16v11H2ZM10 13v4M6 17h8" stroke="#5ab9ff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
-<text x="149" y="323" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Op deze Mac</text>
+<text x="149" y="323" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">On This Mac</text>
 <path transform="translate(117 338)" d="M10 17L3 10C-3 3 6-1 10 5C14-1 23 3 17 10Z" stroke="#ff648d" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
-<text x="149" y="352" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Favorieten</text>
+<text x="149" y="352" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Favorites</text>
 <path transform="translate(117 367)" d="M10 2a8 8 0 1 0 .1 0M10 5v5h-5" stroke="#bebbc7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
-<text x="149" y="381" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Geschiedenis</text>
+<text x="149" y="381" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">History</text>
 <text x="115" y="424" font-size="13" fill="#c0b9cc" font-weight="700" text-anchor="start">Wallhaven</text>
 <path transform="translate(117 438)" d="M8 17C0 15 6 8 8 7Q8 10 10 10Q14 5 10 1C21 9 18 17 12 17" stroke="#ffa546" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
-<text x="149" y="452" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Populair</text>
+<text x="149" y="452" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Popular</text>
 <path transform="translate(117 467)" d="M10 2a8 8 0 1 0 .1 0M6 10l3 3 5-6" stroke="#61bfff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
-<text x="149" y="481" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Nieuwste</text>
+<text x="149" y="481" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Latest</text>
 <path transform="translate(117 496)" d="M2 5h4l8 10h4m-3-3 3 3-3 3M2 15h4l8-10h4m-3-3 3 3-3 3" stroke="#e594f7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
-<text x="149" y="510" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Willekeurig</text>
-<text x="115" y="552" font-size="13" fill="#c0b9cc" font-weight="700" text-anchor="start">Categorieën</text>
+<text x="149" y="510" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Random</text>
+<text x="115" y="552" font-size="13" fill="#c0b9cc" font-weight="700" text-anchor="start">Categories</text>
 <path transform="translate(117 566)" d="M2 2Q3 18 16 15Q20 4 2 2M6 7l12 11" stroke="#5cdd99" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
-<text x="149" y="580" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Natuur</text>
+<text x="149" y="580" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Nature</text>
 <path transform="translate(117 595)" d="M1 16l7-12 4 7 3-5 5 10ZM5 10l3 1 2-2" stroke="#55d4cc" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
-<text x="149" y="609" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Bergen</text>
+<text x="149" y="609" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Mountains</text>
 <path transform="translate(117 624)" d="M1 6q3-3 6 0t6 0t6 0M1 11q3-3 6 0t6 0t6 0M1 16q3-3 6 0t6 0t6 0" stroke="#54c8fa" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
-<text x="149" y="638" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Oceanen</text>
+<text x="149" y="638" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Oceans</text>
 <path transform="translate(117 653)" d="M2 17V6h6v11h10V2H8v15ZM12 6h2m-2 4h2" stroke="#aba2ff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
-<text x="149" y="667" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Architectuur</text>
+<text x="149" y="667" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Architecture</text>
 <path transform="translate(117 682)" d="M10 2a8 8 0 1 0 .1 0V18" stroke="#70e7d2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
-<text x="149" y="696" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Minimalisme</text>
-<text x="118" y="726" font-size="14" fill="#ede7f3" font-weight="400" text-anchor="start">Instellingen</text>
+<text x="149" y="696" font-size="15" fill="#fcf9ff" font-weight="400" text-anchor="start">Minimalism</text>
+<text x="118" y="726" font-size="14" fill="#ede7f3" font-weight="400" text-anchor="start">Settings</text>
 <defs><clipPath id="d336231"><rect width="745" height="331" rx="18"/></clipPath><linearGradient id="gd336231" x2="0" y2=".6"><stop stop-color="#345094"/><stop offset="1" stop-color="#ff9375"/></linearGradient></defs>
 <g transform="translate(336 231)"><g clip-path="url(#d336231)">
 <rect x="0" y="0" width="745" height="331" rx="0" fill="url(#gd336231)" opacity="1"/>
@@ -271,12 +271,12 @@
 </g></g>
 <rect x="987" y="246" width="77" height="34" rx="17" fill="#171026" opacity="0.5"/>
 <path d="M1011 257l-6 6 6 6m29-12 6 6-6 6" fill="none" stroke="white" stroke-width="2.5"/>
-<text x="358" y="515" font-size="25" fill="white" font-weight="700" text-anchor="start">Avondgloed</text>
+<text x="358" y="515" font-size="25" fill="white" font-weight="700" text-anchor="start">Afterglow</text>
 <text x="359" y="538" font-size="15" fill="#ece8f8" font-weight="400" text-anchor="start">Duinlicht</text>
 <circle cx="841" cy="521" r="20" fill="#ffffff" opacity="0.18"/>
 <path transform="translate(831 511)" d="M10 17L3 10C-3 3 6-1 10 5C14-1 23 3 17 10Z" stroke="white" stroke-width="2" fill="none"/>
 <rect x="872" y="501" width="189" height="40" rx="20" fill="#ffffff" opacity="1"/>
-<text x="966" y="527" font-size="15" fill="#1c1928" font-weight="700" text-anchor="middle">Stel in als achtergrond</text>
+<text x="966" y="527" font-size="15" fill="#1c1928" font-weight="700" text-anchor="middle">Set as Wallpaper</text>
 <text x="336" y="599" font-size="19" fill="white" font-weight="700" text-anchor="start">Duinlicht</text>
 <text x="431" y="599" font-size="16" fill="#bdbac5" font-weight="400" text-anchor="start">4</text>
 <rect x="971" y="591" width="103" height="4" rx="2" fill="#57565d" opacity="1"/>
@@ -303,7 +303,7 @@
 <path d="M0 103L0.0 85.5L2.2 84.9L4.4 84.4L6.5 84.0L8.7 83.6L10.9 83.4L13.0 83.2L15.2 83.0L17.4 82.9L19.6 82.9L21.8 82.9L23.9 83.0L26.1 83.1L28.3 83.2L30.4 83.4L32.6 83.6L34.8 83.8L37.0 84.0L39.1 84.1L41.3 84.3L43.5 84.5L45.7 84.6L47.9 84.8L50.0 84.9L52.2 85.0L54.4 85.0L56.6 85.1L58.7 85.1L60.9 85.1L63.1 85.1L65.2 85.1L67.4 85.1L69.6 85.0L71.8 85.0L74.0 85.0L76.1 85.1L78.3 85.1L80.5 85.2L82.6 85.3L84.8 85.5L87.0 85.7L89.2 85.9L91.4 86.3L93.5 86.6L95.7 87.1L97.9 87.6L100.0 88.1L102.2 88.7L104.4 89.3L106.6 90.0L108.8 90.7L110.9 91.5L113.1 92.3L115.3 93.0L117.5 93.8L119.6 94.6L121.8 95.4L124.0 96.1L126.1 96.8L128.3 97.5L130.5 98.1L132.7 98.6L134.8 99.0L137.0 99.4L139.2 99.7L141.4 99.9L143.5 99.9L145.7 99.9L147.9 99.8L150.1 99.5L152.2 99.2L154.4 98.7L156.6 98.2L158.8 97.6L161.0 96.8L163.1 96.0L165.3 95.2L167.5 94.2L169.7 93.3L171.8 92.2L174.0 91.2L174 103Z" fill="#241d47"/>
 </g></g>
 <rect x="336" y="674" width="174" height="46" rx="11" fill="url(#fade)" opacity="1"/>
-<text x="346" y="710" font-size="13" fill="white" font-weight="700" text-anchor="start">Avondgloed</text>
+<text x="346" y="710" font-size="13" fill="white" font-weight="700" text-anchor="start">Afterglow</text>
 <defs><clipPath id="d526617"><rect width="174" height="103" rx="11"/></clipPath><linearGradient id="gd526617" x2="0" y2=".6"><stop stop-color="#035677"/><stop offset="1" stop-color="#88e0cc"/></linearGradient></defs>
 <g transform="translate(526 617)"><g clip-path="url(#d526617)">
 <rect x="0" y="0" width="174" height="103" rx="0" fill="url(#gd526617)" opacity="1"/>
@@ -324,7 +324,7 @@
 <path d="M0 103L0.0 82.4L2.2 82.0L4.4 81.8L6.5 81.5L8.7 81.4L10.9 81.2L13.0 81.2L15.2 81.2L17.4 81.3L19.6 81.4L21.8 81.7L23.9 82.0L26.1 82.4L28.3 82.9L30.4 83.5L32.6 84.1L34.8 84.9L37.0 85.7L39.1 86.5L41.3 87.4L43.5 88.4L45.7 89.4L47.9 90.4L50.0 91.4L52.2 92.4L54.4 93.4L56.6 94.3L58.7 95.3L60.9 96.1L63.1 97.0L65.2 97.7L67.4 98.4L69.6 99.0L71.8 99.4L74.0 99.8L76.1 100.1L78.3 100.3L80.5 100.3L82.6 100.3L84.8 100.1L87.0 99.9L89.2 99.5L91.4 99.1L93.5 98.5L95.7 97.9L97.9 97.2L100.0 96.5L102.2 95.7L104.4 94.8L106.6 93.9L108.8 93.0L110.9 92.2L113.1 91.3L115.3 90.4L117.5 89.5L119.6 88.7L121.8 87.9L124.0 87.2L126.1 86.5L128.3 85.9L130.5 85.4L132.7 84.9L134.8 84.5L137.0 84.1L139.2 83.9L141.4 83.6L143.5 83.5L145.7 83.4L147.9 83.4L150.1 83.4L152.2 83.4L154.4 83.5L156.6 83.6L158.8 83.7L161.0 83.9L163.1 84.0L165.3 84.2L167.5 84.3L169.7 84.4L171.8 84.6L174.0 84.7L174 103Z" fill="#082e54"/>
 </g></g>
 <rect x="526" y="674" width="174" height="46" rx="11" fill="url(#fade)" opacity="1"/>
-<text x="536" y="710" font-size="13" fill="white" font-weight="700" text-anchor="start">Zeebries</text>
+<text x="536" y="710" font-size="13" fill="white" font-weight="700" text-anchor="start">Sea Breeze</text>
 <defs><clipPath id="d716617"><rect width="174" height="103" rx="11"/></clipPath><linearGradient id="gd716617" x2="0" y2=".6"><stop stop-color="#100e39"/><stop offset="1" stop-color="#7462ae"/></linearGradient></defs>
 <g transform="translate(716 617)"><g clip-path="url(#d716617)">
 <rect x="0" y="0" width="174" height="103" rx="0" fill="url(#gd716617)" opacity="1"/>
@@ -345,7 +345,7 @@
 <path d="M0 103L0.0 95.8L2.2 96.5L4.4 97.1L6.5 97.6L8.7 98.1L10.9 98.4L13.0 98.6L15.2 98.8L17.4 98.8L19.6 98.8L21.8 98.6L23.9 98.4L26.1 98.1L28.3 97.8L30.4 97.3L32.6 96.9L34.8 96.3L37.0 95.8L39.1 95.2L41.3 94.6L43.5 94.0L45.7 93.4L47.9 92.8L50.0 92.3L52.2 91.7L54.4 91.2L56.6 90.7L58.7 90.3L60.9 89.9L63.1 89.5L65.2 89.2L67.4 88.9L69.6 88.7L71.8 88.5L74.0 88.3L76.1 88.1L78.3 88.0L80.5 87.9L82.6 87.8L84.8 87.7L87.0 87.6L89.2 87.5L91.4 87.4L93.5 87.3L95.7 87.1L97.9 86.9L100.0 86.7L102.2 86.5L104.4 86.3L106.6 86.0L108.8 85.7L110.9 85.3L113.1 84.9L115.3 84.6L117.5 84.2L119.6 83.7L121.8 83.3L124.0 82.9L126.1 82.5L128.3 82.2L130.5 81.8L132.7 81.5L134.8 81.2L137.0 81.0L139.2 80.9L141.4 80.8L143.5 80.8L145.7 80.9L147.9 81.0L150.1 81.3L152.2 81.6L154.4 82.0L156.6 82.5L158.8 83.1L161.0 83.7L163.1 84.5L165.3 85.3L167.5 86.1L169.7 87.0L171.8 88.0L174.0 89.0L174 103Z" fill="#0b1230"/>
 </g></g>
 <rect x="716" y="674" width="174" height="46" rx="11" fill="url(#fade)" opacity="1"/>
-<text x="726" y="710" font-size="13" fill="white" font-weight="700" text-anchor="start">Maanlicht</text>
+<text x="726" y="710" font-size="13" fill="white" font-weight="700" text-anchor="start">Moonlight</text>
 <defs><clipPath id="d906617"><rect width="174" height="103" rx="11"/></clipPath><linearGradient id="gd906617" x2="0" y2=".6"><stop stop-color="#9c4461"/><stop offset="1" stop-color="#ffcf87"/></linearGradient></defs>
 <g transform="translate(906 617)"><g clip-path="url(#d906617)">
 <rect x="0" y="0" width="174" height="103" rx="0" fill="url(#gd906617)" opacity="1"/>

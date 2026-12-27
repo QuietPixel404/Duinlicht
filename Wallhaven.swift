@@ -31,8 +31,8 @@ enum Wallhaven {
         let term = query.trimmingCharacters(in:.whitespacesAndNewlines)
         let topic = Topic.all.first { $0.id == section }
         let search = term.isEmpty ? topic?.term ?? "" : translations[term.lowercased()] ?? term
-        let sort = !search.isEmpty ? "relevance" : section == "Nieuwste" ? "date_added" :
-            section == "Willekeurig" ? "random" : "toplist"
+        let sort = !search.isEmpty ? "relevance" : section == "Latest" ? "date_added" :
+            section == "Random" ? "random" : "toplist"
         var params = ["sorting":sort,"purity":"100","atleast":"3840x2160","page":String(page)]
         if !search.isEmpty { params["q"] = search }
         if sort == "random", let seed { params["seed"] = seed }
@@ -44,7 +44,7 @@ enum Wallhaven {
         private var starts:[Date] = []
         func check() throws {
             starts.removeAll { $0.timeIntervalSinceNow < -60 }
-            guard starts.count < 45 else { throw ServiceError(reason:"Even geduld. Probeer het over een minuut opnieuw.") }
+            guard starts.count < 45 else { throw ServiceError(reason:"Please wait a minute before searching again.") }
             starts.append(Date())
         }
     }

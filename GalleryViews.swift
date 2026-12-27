@@ -38,15 +38,15 @@ struct PhotoTile: View {
                     Image(systemName:favorite ? "heart.fill" : "heart")
                         .foregroundStyle(favorite ? Color.pink : Color.white)
                         .frame(width:28,height:28).background(.black.opacity(0.55),in:Circle())
-                }.buttonStyle(.plain).padding(7).accessibilityLabel("Favoriet aan of uit")
+                }.buttonStyle(.plain).padding(7).accessibilityLabel("Toggle Favorite")
             }
         }
         .onHover { hovering = $0 }
         .animation(reduceMotion ? nil : .easeOut(duration:0.16),value:hovering)
         .contextMenu {
-            Button("Stel in als achtergrond",systemImage:"desktopcomputer") { model.apply(photo) }.disabled(model.busy)
-            Button(favorite ? "Verwijder uit favorieten" : "Voeg toe aan favorieten",systemImage:"heart") { model.toggle(photo) }
-            Button("Bewaar als…",systemImage:"square.and.arrow.down") { model.apply(photo,export:true) }.disabled(model.busy)
+            Button("Set as Wallpaper",systemImage:"desktopcomputer") { model.apply(photo) }.disabled(model.busy)
+            Button(favorite ? "Remove from Favorites" : "Add to Favorites",systemImage:"heart") { model.toggle(photo) }
+            Button("Save As…",systemImage:"square.and.arrow.down") { model.apply(photo,export:true) }.disabled(model.busy)
         }
     }
 }
@@ -67,7 +67,7 @@ struct FeaturedPhoto: View {
         Button { step(delta) } label: {
             Image(systemName:delta < 0 ? "chevron.left" : "chevron.right")
                 .font(.body.bold()).frame(width:34,height:34).contentShape(Circle())
-        }.accessibilityLabel(delta < 0 ? "Vorige foto" : "Volgende foto")
+        }.accessibilityLabel(delta < 0 ? "Previous Photo" : "Next Photo")
     }
     var body: some View {
         PreviewImage(photo:photo,width:1800)
@@ -97,9 +97,9 @@ struct FeaturedPhoto: View {
                             .font(.title3.weight(.medium)).foregroundStyle(favorite ? Color.pink : Color.white)
                             .frame(width:38,height:38).background(.ultraThinMaterial,in:Circle())
                             .environment(\.colorScheme,.dark)
-                    }.help("Favoriet aan of uit").accessibilityLabel("Favoriet aan of uit")
+                    }.help("Toggle Favorite").accessibilityLabel("Toggle Favorite")
                     Button { model.apply(photo) } label: {
-                        Label("Stel in als achtergrond",systemImage:"desktopcomputer")
+                        Label("Set as Wallpaper",systemImage:"desktopcomputer")
                             .font(.body.weight(.semibold)).foregroundStyle(.black)
                             .padding(.horizontal,16).frame(height:38).background(.white,in:Capsule())
                     }.disabled(model.busy)

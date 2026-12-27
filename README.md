@@ -3,14 +3,14 @@
 </p>
 
 <p align="center">
-  Gemaakt door <strong>QuietPixel</strong> &nbsp; · &nbsp; macOS 14+ &nbsp; · &nbsp; SwiftUI &nbsp; · &nbsp; Nederlands &nbsp; · &nbsp; <a href="LICENSE">MIT</a>
+  Gemaakt door <a href="https://github.com/QuietPixel404"><strong>QuietPixel</strong></a> &nbsp; · &nbsp; macOS 14+ &nbsp; · &nbsp; SwiftUI &nbsp; · &nbsp; Nederlands &nbsp; · &nbsp; <a href="LICENSE">MIT</a>
 </p>
 
 <p align="center">
   <a href="#installatie">Installatie</a> &nbsp; · &nbsp;
   <a href="#bediening">Bediening</a> &nbsp; · &nbsp;
   <a href="#privacy">Privacy</a> &nbsp; · &nbsp;
-  <a href="https://github.com/Bjarne0164/Duinlicht/issues">Probleem melden</a>
+  <a href="https://github.com/QuietPixel404/Duinlicht/issues">Probleem melden</a>
 </p>
 
 Duinlicht brengt de achtergronden van Wallhaven naar je Mac. Zoek bijvoorbeeld op **noorderlicht**, bekijk de resultaten in het fotorooster en kies met één klik je nieuwe achtergrond. Je hebt geen account of API-sleutel nodig.

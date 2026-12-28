@@ -1,12 +1,40 @@
-# Duinlicht 5.0 for macOS
+<h1 align="center">Duinlicht 5.0 for macOS</h1>
 
-Watch the northern lights drift across your desktop, set a different scene for each part of the day, or build a collection from your own photos. Duinlicht lives in the menu bar and includes ten animated wallpapers that work offline.
+<p align="center">
+  Search <strong>Wallhaven in 4K+</strong>, save your favorites and set a new wallpaper without leaving Duinlicht.<br>
+  Switch to Live Studio for ten animated scenes that work offline.
+</p>
 
-**[Download for Apple Silicon](https://github.com/QuietPixel404/Duinlicht/releases/download/v5.0/Duinlicht-5.0-arm64.zip)** · [Build from source](#build-from-source) · [Release notes](https://github.com/QuietPixel404/Duinlicht/releases/tag/v5.0)
+<p align="center">
+  <a href="https://github.com/QuietPixel404/Duinlicht/releases/download/v5.0/Duinlicht-5.0-arm64.zip"><strong>Download for Apple Silicon · macOS 14+</strong></a> &nbsp; · &nbsp;
+  <a href="#build-from-source">Build from source</a> &nbsp; · &nbsp;
+  <a href="https://github.com/QuietPixel404/Duinlicht/releases/tag/v5.0">Release notes</a>
+</p>
 
-macOS 14 or later · SwiftUI · [MIT license](LICENSE) · By [QuietPixel](https://github.com/QuietPixel404)
+[![Duinlicht’s Wallhaven gallery in dark mode with a blue night sky reflected in water and ten landscape thumbnails](Docs/wallhaven-5.png)](Docs/wallhaven-5.png)
 
-![Home with Polar Lights above previews of Beacon Bay and Saturn Rise and a personal photo library](Docs/home-5.png)
+<p align="center">
+  <strong>Wallhaven in Duinlicht</strong> &nbsp; · &nbsp; 5640 × 2400 &nbsp; · &nbsp;
+  <a href="https://wallhaven.cc/w/po5x6e">View featured wallpaper</a> &nbsp; · &nbsp;
+  <a href="https://wallhaven.cc/search?q=landscape&amp;atleast=3840x2160&amp;purity=100">Browse 4K landscapes ↗</a>
+</p>
+
+## Explore Wallhaven
+
+Press **⌘F** in the gallery and try *landscape*, *northern lights* or *noorderlicht*. Browse **Popular**, **Latest** or **Random** without an account or API key. Duinlicht shows landscape images of at least 3840 × 2160 pixels that Wallhaven marks as safe for work.
+
+Use the arrows to compare images, click the heart to save a favorite or choose **Set as Wallpaper**. In **Settings**, choose hourly, daily or weekly rotation to cycle through your favorites.
+
+<details>
+<summary>Wallpaper credits and preview details</summary>
+
+This preview uses a curated set of cached Wallhaven images in Duinlicht’s gallery. Live results vary. The original pages are linked in display order.
+
+[po5x6e](https://wallhaven.cc/w/po5x6e) · [0pm199](https://wallhaven.cc/w/0pm199) · [3lm7vv](https://wallhaven.cc/w/3lm7vv) · [0qkg1q](https://wallhaven.cc/w/0qkg1q) · [016871](https://wallhaven.cc/w/016871) · [49vjwx](https://wallhaven.cc/w/49vjwx) · [39k9ld](https://wallhaven.cc/w/39k9ld) · [45g9q1](https://wallhaven.cc/w/45g9q1) · [76w5yo](https://wallhaven.cc/w/76w5yo) · [4doopj](https://wallhaven.cc/w/4doopj)
+
+All wallpapers belong to their respective creators.
+
+</details>
 
 ## New in 5.0
 
@@ -15,19 +43,13 @@ macOS 14 or later · SwiftUI · [MIT license](LICENSE) · By [QuietPixel](https:
 - **Personal collections** let one photo appear in several groups without duplicating files.
 - **Day Cycle** changes the scene four times a day and resumes when you reopen the app.
 
-| [Live Studio](#live-studio) | [Photo collections](#home-and-collections) |
-| --- | --- |
-| [![Saturn Rise with motion speed, video import and Day Cycle controls](Docs/studio-5.png)](Docs/studio-5.png) | [![Afterglow and Amber in a sample Golden Hour collection](Docs/collection-5.png)](Docs/collection-5.png) |
+| [Home](#home-and-collections) | [Live Studio](#live-studio) | [Collections](#home-and-collections) |
+| --- | --- | --- |
+| [![Home with Polar Lights and the library](Docs/home-5.png)](Docs/home-5.png) | [![Saturn Rise and Day Cycle](Docs/studio-5.png)](Docs/studio-5.png) | [![Golden Hour photo collection](Docs/collection-5.png)](Docs/collection-5.png) |
 
 *These previews show the app’s SwiftUI content panes with a sample library. The sidebar and window controls are omitted.*
 
 [Installation](#installation) · [5K gallery](#gallery) · [Shortcuts](#keyboard-shortcuts) · [FAQ](#faq) · [Report an issue](https://github.com/QuietPixel404/Duinlicht/issues)
-
-## Find your next wallpaper
-
-1. **Explore.** Search for *northern lights* and watch the results appear in the gallery. Scroll down for more, or browse Popular, Latest, and Random.
-2. **Preview.** Select a thumbnail and use the arrows to compare wallpapers. Click the heart to save a favorite or choose **Set as Wallpaper**.
-3. **Rotate.** Open **Settings** to change your wallpaper hourly, daily, or weekly. Close the window and Duinlicht will keep running in the menu bar.
 
 ## Live Studio
 
@@ -164,6 +186,8 @@ Run `bash Tools/art.sh` to regenerate the original app artwork. The project logo
 </details>
 
 ## License
+
+By [QuietPixel](https://github.com/QuietPixel404) · macOS 14 or later · SwiftUI
 
 The source code and original artwork are available under the [MIT license](LICENSE). Wallhaven images belong to their respective creators and are not bundled with Duinlicht. See [Wallhaven’s terms](https://www.whvn.cc/terms) before reusing them.
 

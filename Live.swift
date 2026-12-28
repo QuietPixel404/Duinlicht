@@ -87,6 +87,31 @@ struct MovieLoop: NSViewRepresentable {
     static func dismantleNSView(_ view:LoopView, coordinator:()) { view.reset() }
 }
 
+enum DayPart: Int, CaseIterable {
+    case morning = 6, afternoon = 12, evening = 18, night = 22
+
+    static func at(hour: Int) -> DayPart {
+        allCases.last { $0.rawValue <= hour } ?? .night
+    }
+    static var current: DayPart { at(hour: Calendar.current.component(.hour, from: Date())) }
+    var title: String {
+        switch self {
+        case .morning: "Morning"
+        case .afternoon: "Afternoon"
+        case .evening: "Evening"
+        case .night: "Night"
+        }
+    }
+    var fallback: Landscape {
+        switch self {
+        case .morning: .blossom
+        case .afternoon: .breeze
+        case .evening: .afterglow
+        case .night: .moon
+        }
+    }
+}
+
 @MainActor @Observable final class LiveEngine: NSObject {
     var videos = (UserDefaults.standard.array(forKey:"liveVideos") as? [String] ?? []).map { URL(fileURLWithPath:$0) } {
         didSet { UserDefaults.standard.set(videos.map(\.path),forKey:"liveVideos") }
@@ -104,7 +129,23 @@ struct MovieLoop: NSViewRepresentable {
     var fullPause = UserDefaults.standard.object(forKey:"fullPause") as? Bool ?? true {
         didSet { UserDefaults.standard.set(fullPause,forKey:"fullPause"); check() }
     }
-    var speed = 1.0
+    var speed = min(2, max(0.25, UserDefaults.standard.object(forKey:"motionSpeed") as? Double ?? 1.0)) {
+        didSet { UserDefaults.standard.set(speed, forKey:"motionSpeed") }
+    }
+    private(set) var cycling = false
+    private var choices = UserDefaults.standard.dictionary(forKey:"dayScenes") as? [String:String] ?? [:]
+    func scene(for part: DayPart) -> Landscape {
+        choices[part.title].flatMap(Landscape.init(rawValue:)) ?? part.fallback
+    }
+    func choose(_ scene: Landscape, for part: DayPart) {
+        choices[part.title] = scene.rawValue
+        UserDefaults.standard.set(choices, forKey:"dayScenes")
+        check()
+    }
+    func restoreCycle(all: Bool) {
+        guard UserDefaults.standard.bool(forKey:"dayCycle"), active == nil else { return }
+        start(all:all, cycle:true)
+    }
     var pauseReason:String? {
         if manual { return "Paused" }
         if asleep || locked { return "Display asleep or locked" }
@@ -139,6 +180,14 @@ struct MovieLoop: NSViewRepresentable {
             battery = IOPSGetProvidingPowerSourceType(source)?.takeUnretainedValue() as String? == "Battery Power"
         }
         fullscreen = fullPause && Self.covered()
+        if cycling && pauseReason == nil {
+            let next = LiveItem.landscape(scene(for:.current))
+            if next != active {
+                if selected == active { selected = next }
+                active = next
+                rebuild()
+            }
+        }
     }
     static func covered() -> Bool {
         guard let pid = NSWorkspace.shared.frontmostApplication?.processIdentifier,
@@ -175,7 +224,8 @@ struct MovieLoop: NSViewRepresentable {
             }
         }
     }
-    func start(all:Bool) {
+    func start(all:Bool, cycle:Bool = false) {
+        if cycle { selected = .landscape(scene(for:.current)) }
         if case .video(let file) = selected, !FileManager.default.isReadableFile(atPath:file.path) {
             error = "Video unavailable. Add the file again."
             return
@@ -183,6 +233,8 @@ struct MovieLoop: NSViewRepresentable {
         stop()
         error = ""
         allDisplays = all
+        cycling = cycle
+        UserDefaults.standard.set(cycle, forKey:"dayCycle")
         active = selected
         check()
         rebuild()
@@ -212,6 +264,8 @@ struct MovieLoop: NSViewRepresentable {
         panels.removeAll()
     }
     func stop() {
+        cycling = false
+        UserDefaults.standard.set(false, forKey:"dayCycle")
         monitor?.invalidate()
         monitor = nil
         closePanels()

@@ -121,7 +121,7 @@ struct LiveGallery: View {
                                 }
                                 Spacer()
                                 Button { engine.start(all:allDisplays) } label: {
-                                    Label(engine.active == engine.selected ? "Restart Live" : "Set Live Wallpaper",systemImage:"waveform")
+                                    Label(engine.cycling ? "Use Only This" : engine.active == engine.selected ? "Restart Live" : "Set Live Wallpaper",systemImage:"waveform")
                                         .font(.headline).padding(.horizontal,16).frame(height:38)
                                         .foregroundStyle(.black).background(.white,in:Capsule())
                                 }.buttonStyle(.plain)
@@ -138,6 +138,7 @@ struct LiveGallery: View {
                         Button("Import Video",systemImage:"plus") { filter = "All"; engine.selectFiles() }
                             .keyboardShortcut("o")
                     }
+                    DayCycleControls(engine:engine, allDisplays:allDisplays)
                     if let active = engine.active {
                         HStack {
                             Image(systemName:"waveform").foregroundStyle(Color.accentColor)
@@ -173,5 +174,42 @@ struct LiveGallery: View {
                 withAnimation(reduceMotion ? nil : .easeInOut(duration:0.25)) { reader.scrollTo("liveTop",anchor:.top) }
             }
         }
+    }
+}
+
+private struct DayCycleControls: View {
+    let engine: LiveEngine
+    let allDisplays: Bool
+    @LiveState private var expanded = false
+
+    var body: some View {
+        VStack(alignment:.leading, spacing:10) {
+            HStack {
+                Button { expanded.toggle() } label: {
+                    Label("Day Cycle", systemImage:"sun.horizon").font(.headline)
+                    Image(systemName:expanded ? "chevron.up" : "chevron.down").font(.caption)
+                }.buttonStyle(.plain)
+                Spacer()
+                Toggle("Day Cycle", isOn:Binding(get:{ engine.cycling }, set:{ enabled in
+                    if enabled { engine.start(all:allDisplays, cycle:true) }
+                    else { engine.stop() }
+                })).labelsHidden().toggleStyle(.switch)
+            }
+            Text("Switch scenes by local time and resume when Duinlicht opens.")
+                .font(.callout).foregroundStyle(.secondary)
+            if expanded {
+                ForEach(DayPart.allCases, id: \.self) { part in
+                    HStack {
+                        Text(String(format:"%02d:00", part.rawValue)).monospacedDigit().foregroundStyle(.secondary)
+                        Text(part.title)
+                        Spacer()
+                        Picker(part.title, selection:Binding(get:{ engine.scene(for:part) },
+                            set:{ engine.choose($0, for:part) })) {
+                            ForEach(Landscape.allCases) { scene in Text(scene.rawValue).tag(scene) }
+                        }.labelsHidden().frame(width:170)
+                    }
+                }
+            }
+        }.padding(14).background(.quaternary,in:.rect(cornerRadius:12))
     }
 }

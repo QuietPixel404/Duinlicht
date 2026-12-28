@@ -1,28 +1,27 @@
-<p align="center">
-  <img src="Docs/duinlicht-gallery-en.png" width="100%" alt="Illustration of the Duinlicht gallery on macOS, with Afterglow selected and four dune landscapes below.">
-</p>
+# Duinlicht 5.0 for macOS
 
-<h1 align="center">Duinlicht for macOS</h1>
+Watch the northern lights drift across your desktop, set a different scene for each part of the day, or build a collection from your own photos. Duinlicht lives in the menu bar and includes ten animated wallpapers that work offline.
 
-<p align="center">
-  Bring your desktop to life with seven original animated landscapes, silent video loops, and 4K wallpapers from Wallhaven.
-</p>
+**[Download for Apple Silicon](https://github.com/QuietPixel404/Duinlicht/releases/download/v5.0/Duinlicht-5.0-arm64.zip)** · [Build from source](#build-from-source) · [Release notes](https://github.com/QuietPixel404/Duinlicht/releases/tag/v5.0)
 
-<p align="center">
-  <a href="https://github.com/QuietPixel404/Duinlicht/archive/refs/heads/main.zip"><img src="Docs/download-en.svg" width="220" height="44" alt="Download source (ZIP)"></a>
-</p>
+macOS 14 or later · SwiftUI · [MIT license](LICENSE) · By [QuietPixel](https://github.com/QuietPixel404)
 
-<p align="center">
-  <strong>macOS 14+</strong> &nbsp; · &nbsp; SwiftUI &nbsp; · &nbsp; <a href="LICENSE">MIT license</a> &nbsp; · &nbsp; By <a href="https://github.com/QuietPixel404">QuietPixel</a>
-</p>
+![Home with Polar Lights above previews of Beacon Bay and Saturn Rise and a personal photo library](Docs/home-5.png)
 
-<p align="center">
-  <a href="#live-studio">Live Studio</a> &nbsp; · &nbsp; <a href="#installation">Installation</a> &nbsp; · &nbsp;
-  <a href="#gallery">5K gallery</a> &nbsp; · &nbsp;
-  <a href="#keyboard-shortcuts">Keyboard shortcuts</a> &nbsp; · &nbsp;
-  <a href="#faq">FAQ</a> &nbsp; · &nbsp;
-  <a href="https://github.com/QuietPixel404/Duinlicht/issues">Report an issue</a>
-</p>
+## New in 5.0
+
+- **Home** puts your favorites, history and collections below a live preview. Select a scene and choose **Open in Studio** to adjust it.
+- **Three new scenes** bring the collection to ten. Follow the lighthouse beam in Beacon Bay, watch a moon orbit in Saturn Rise, or try Polar Lights.
+- **Personal collections** let one photo appear in several groups without duplicating files.
+- **Day Cycle** changes the scene four times a day and resumes when you reopen the app.
+
+| [Live Studio](#live-studio) | [Photo collections](#home-and-collections) |
+| --- | --- |
+| [![Saturn Rise with motion speed, video import and Day Cycle controls](Docs/studio-5.png)](Docs/studio-5.png) | [![Afterglow and Amber in a sample Golden Hour collection](Docs/collection-5.png)](Docs/collection-5.png) |
+
+*These previews show the app’s SwiftUI content panes with a sample library. The sidebar and window controls are omitted.*
+
+[Installation](#installation) · [5K gallery](#gallery) · [Shortcuts](#keyboard-shortcuts) · [FAQ](#faq) · [Report an issue](https://github.com/QuietPixel404/Duinlicht/issues)
 
 ## Find your next wallpaper
 
@@ -43,6 +42,15 @@ Open **Live Studio** in the sidebar. Hover over a scene to see it move, select i
 | Petal Pass | Falling petals in front of a mountain |
 | Neon Quay | Rain and flickering city lights |
 | First Snow | Snowfall over a winter ridge |
+| Polar Lights | Mint and violet curtains of light |
+| Beacon Bay | A lighthouse sweeping across the waves |
+| Saturn Rise | A ringed planet and its orbiting moon |
+
+### Day Cycle
+
+Expand **Day Cycle** in Live Studio to choose a built-in scene for each local start time (06:00, 12:00, 18:00 and 22:00). Turn on the switch to start. Playback catches up to the current time after a pause. The cycle resumes when you reopen Duinlicht. Enable **Open at Login** to start it with your Mac.
+
+**Use Only This**, **Stop**, or applying a photo turns off the cycle. Your scene choices and motion speed are saved.
 
 **Import Video** adds MP4 and MOV files supported by AVFoundation. Duinlicht loops the video track without audio. Keep the originals in place. Right-click a video to reveal it in Finder or remove it from the library.
 
@@ -52,7 +60,13 @@ Desktop playback pauses when the display sleeps or the session locks. In **Setti
 
 ## Installation
 
-The download contains **source code**. To build Duinlicht, you need macOS 14 or later, Swift 6, and the macOS SDK. The app has been tested on Apple Silicon with Swift 6.4.
+Download [Duinlicht 5.0 for Apple Silicon](https://github.com/QuietPixel404/Duinlicht/releases/download/v5.0/Duinlicht-5.0-arm64.zip), unzip it, then drag **Duinlicht.app** into **Applications**. Open the app and look for the photo icon in the menu bar. This build is ad hoc signed and has not been notarized by Apple. macOS may block it on first launch.
+
+To verify the archive, download [SHA256SUMS](https://github.com/QuietPixel404/Duinlicht/releases/download/v5.0/SHA256SUMS) into the same folder and run `shasum -a 256 -c SHA256SUMS` there.
+
+### Build from source
+
+The repository ZIP contains **source code**. To build Duinlicht, you need macOS 14 or later, Swift 6, and the macOS SDK. The app has been tested on Apple Silicon with Swift 6.4.
 
 1. [Download the ZIP](https://github.com/QuietPixel404/Duinlicht/archive/refs/heads/main.zip) and extract it.
 2. In Finder, right-click the extracted folder and choose **Services → New Terminal at Folder**.
@@ -77,6 +91,10 @@ open Duinlicht.app
 
 </details>
 
+## Home and collections
+
+Preview the three newest scenes on Home, then open Live Studio to set one. Use **New Collection** (⌘N) or right-click a photo and choose **Collections**. Checked collections contain that photo. Click again to remove it. Right-click a collection to rename or delete it. Collections store references, so keep local originals in place. Online photos may require a connection.
+
 ## Gallery
 
 Four original landscapes come with Duinlicht and work offline. Select any image to open its full **5120 × 2880** version.
@@ -89,6 +107,7 @@ Four original landscapes come with Duinlicht and work offline. Select any image 
 
 | Shortcut | Action |
 | --- | --- |
+| <kbd>⌘</kbd> <kbd>N</kbd> | Create a collection |
 | <kbd>⌘</kbd> <kbd>F</kbd> | Search Wallhaven |
 | <kbd>⌘</kbd> <kbd>O</kbd> | Add photos, or import videos in Live Studio |
 | <kbd>⌘</kbd> <kbd>S</kbd> | Save a copy of the selected wallpaper |
@@ -120,7 +139,7 @@ Automatic rotation is off by default. Once enabled, it picks from your favorites
 <details>
 <summary><strong>What stays on my Mac?</strong></summary>
 
-Your settings, favorites, and history of up to 50 wallpapers stay on your Mac. Local photos remain in their original folders. Duinlicht saves downloaded originals in `~/Library/Application Support/Duinlicht`.
+Your settings, collections, favorites, and history of up to 50 wallpapers stay on your Mac. Local photos remain in their original folders. Duinlicht saves downloaded originals in `~/Library/Application Support/Duinlicht`.
 
 Wallhaven receives your search terms and filters. Duinlicht translates a few common Dutch search terms into English and limits searches to 45 requests per minute. Thumbnails and originals load from Wallhaven. Favorites saved in earlier versions may still load from their original providers.
 

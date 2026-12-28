@@ -10,7 +10,7 @@ import ServiceManagement
                 .environment(\.locale, Locale(identifier:"en"))
                 .preferredColorScheme(library.scheme)
                 .onAppear { NSApp.activate(ignoringOtherApps:true) }
-        }.defaultSize(width:1010,height:755)
+        }.defaultSize(width:1120,height:800)
         .windowToolbarStyle(.unified)
         MenuBarExtra("Duinlicht",systemImage:"photo.on.rectangle.angled") {
             QuickMenu(model:library).environment(\.locale, Locale(identifier:"en"))
@@ -19,6 +19,7 @@ import ServiceManagement
     init() {
         let model = Library()
         _library = State(initialValue:model)
+        Task { @MainActor in model.live.restoreCycle(all:model.allScreens) }
         let clock = Timer.scheduledTimer(withTimeInterval:60,repeats:true) { _ in
             Task { @MainActor in model.tick() }
         }
@@ -38,6 +39,7 @@ struct QuickMenu: View {
             NSApp.activate(ignoringOtherApps:true)
         }
         if model.live.active != nil {
+            if model.live.cycling { Text("Day Cycle · " + (model.live.active?.name ?? "")) }
             Button(model.live.manual ? "Resume Live Wallpaper" : "Pause Live Wallpaper") { model.live.manual.toggle() }
             Button("Stop Live Wallpaper") { model.live.stop() }
         }
@@ -82,7 +84,7 @@ struct Gallery: View {
     @Bindable var model: Library
     @LocalState private var settings = false
     @FocusState private var searchFocus: Bool
-    @AppStorage("tileWidth") private var tileWidth = 160.0
+    @AppStorage("tileWidth") private var tileWidth = 210.0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let colors:[String:Color] = ["Popular":.orange,"Latest":.blue,"Random":.purple,
         "Favorites":.pink,"Nature":.green,"Oceans":.cyan,"Mountains":.teal,"Duinlicht":.orange,
@@ -99,12 +101,22 @@ struct Gallery: View {
         NavigationSplitView {
             List(selection:Binding<String?>(get:{model.filtering ? nil : model.section},set:{ if let name = $0 { model.show(name) } })) {
                 Section("Library") {
+                    row("Home","house")
                     row("Live Studio","waveform")
                     row("Duinlicht","sun.horizon")
                     row("On This Mac","desktopcomputer")
                     if !model.imported.isEmpty { row("Imported","photo.stack") }
                     row("Favorites","heart").badge(model.favorites.count)
                     row("History","clock")
+                }
+                Section("Collections") {
+                    ForEach(model.albums) { album in
+                        Label(album.name,systemImage:"rectangle.stack").lineLimit(1)
+                            .badge(album.photos.count).tag(album.key)
+                            .contextMenu { AlbumActions(model:model,album:album) }
+                    }
+                    Button("New Collection",systemImage:"plus") { model.draft = AlbumDraft() }
+                        .buttonStyle(.plain).keyboardShortcut("n")
                 }
                 Section("Wallhaven") {
                     row("Popular","flame")
@@ -128,7 +140,9 @@ struct Gallery: View {
                     .buttonStyle(.plain).keyboardShortcut(",").frame(maxWidth:.infinity,alignment:.leading).padding()
             }
         } detail: {
-            if model.section == "Live Studio" && !model.filtering {
+            if model.section == "Home" && !model.filtering {
+                StudioHome(model:model)
+            } else if model.section == "Live Studio" && !model.filtering {
                 LiveGallery(engine:model.live,allDisplays:model.allScreens)
             } else if model.online && model.items.isEmpty {
                 if model.pending {
@@ -143,8 +157,18 @@ struct Gallery: View {
                     }
                 }
             } else if model.items.isEmpty {
+                if let album = model.album {
+                    ContentUnavailableView {
+                        Label(album.name,systemImage:"rectangle.stack")
+                    } description: {
+                        Text("Open a photo and use the collection button to add it here.")
+                    } actions: {
+                        Button("Browse Duinlicht") { model.show("Duinlicht") }
+                    }
+                } else {
                 ContentUnavailableView(model.section,systemImage:model.section == "Favorites" ? "heart" : "photo",
                     description:Text(model.section == "History" ? "Wallpapers you’ve used will appear here." : "Click the heart on a wallpaper to save it here."))
+                }
             } else {
                 ScrollViewReader { reader in
                 ScrollView {
@@ -212,13 +236,23 @@ struct Gallery: View {
             }.padding(.horizontal,10).padding(.vertical,6)
                 .background(.quaternary.opacity(0.55),in:Capsule())
                 .overlay { Capsule().strokeBorder(searchFocus ? Color.accentColor.opacity(0.75) : .clear,lineWidth:1.5) }
+            if let album = model.album, !model.filtering {
+                Menu("Collection",systemImage:"ellipsis.circle") { AlbumActions(model:model,album:album) }
+            }
+            if model.section != "Home" || model.filtering {
             Button("Surprise Me",systemImage:"shuffle") {
                 if let p = model.items.filter({$0 != model.selected}).randomElement() { model.selected = p }
             }.disabled(model.items.count < 2)
             Button("Save As…",systemImage:"square.and.arrow.down") { model.apply(model.selected,export:true) }
                 .keyboardShortcut("s").disabled(model.items.isEmpty || model.busy)
             }
+            }
         }
+        .sheet(item:$model.draft) { draft in AlbumEditor(model:model,draft:draft) }
+        .alert("Delete collection?",isPresented:Binding(get:{model.deleting != nil},set:{ if !$0 { model.deleting = nil } }),presenting:model.deleting) { album in
+            Button("Delete",role:.destructive) { model.deleteAlbum(album) }
+            Button("Cancel",role:.cancel) {}
+        } message: { album in Text("“" + album.name + "” will be removed. Original photos and favorites will stay.") }
         .sheet(isPresented:$settings) { Preferences(model:model) }
         .safeAreaInset(edge:.bottom) {
             if model.busy { ProgressView().controlSize(.small).padding() }

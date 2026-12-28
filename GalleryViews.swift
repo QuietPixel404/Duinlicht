@@ -46,6 +46,7 @@ struct PhotoTile: View {
         .contextMenu {
             Button("Set as Wallpaper",systemImage:"desktopcomputer") { model.apply(photo) }.disabled(model.busy)
             Button(favorite ? "Remove from Favorites" : "Add to Favorites",systemImage:"heart") { model.toggle(photo) }
+            Menu("Collections") { Membership(model:model,photo:photo) }
             Button("Save As…",systemImage:"square.and.arrow.down") { model.apply(photo,export:true) }.disabled(model.busy)
         }
     }
@@ -71,7 +72,7 @@ struct FeaturedPhoto: View {
     }
     var body: some View {
         PreviewImage(photo:photo,width:1800)
-            .aspectRatio(2.15,contentMode:.fit)
+            .aspectRatio(2.0,contentMode:.fit)
             .overlay(alignment:.topTrailing) {
                 if model.items.count > 1 {
                     HStack(spacing:0) {
@@ -92,6 +93,11 @@ struct FeaturedPhoto: View {
                             .font(.callout.weight(.medium)).foregroundStyle(.white.opacity(0.88)).lineLimit(1)
                     }
                     Spacer()
+                    Menu { Membership(model:model,photo:photo) } label: {
+                        Image(systemName:"rectangle.stack.badge.plus").font(.title3)
+                            .frame(width:38,height:38).background(.black.opacity(0.45),in:Circle())
+                    }.menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+                     .help("Collections").accessibilityLabel("Collections")
                     Button { model.toggle(photo) } label: {
                         Image(systemName:favorite ? "heart.fill" : "heart")
                             .font(.title3.weight(.medium)).foregroundStyle(favorite ? Color.pink : Color.white)

@@ -3,9 +3,13 @@ import SwiftUI
 enum Landscape: String, CaseIterable, Identifiable {
     case afterglow = "Afterglow", breeze = "Sea Breeze", moon = "Moonlight", amber = "Amber"
     case blossom = "Petal Pass", neon = "Neon Quay", snow = "First Snow"
+    case aurora = "Polar Lights", harbor = "Beacon Bay", orbit = "Saturn Rise"
     var id: String { rawValue }
     var category: String {
         switch self {
+        case .aurora: "Aurora"
+        case .harbor: "Coast"
+        case .orbit: "Planets"
         case .afterglow: "Nature"
         case .breeze: "Ocean"
         case .moon: "Space"
@@ -17,6 +21,9 @@ enum Landscape: String, CaseIterable, Identifiable {
     }
     var palette: [Int] {
         switch self {
+        case .aurora: [0x050c29,0x10385b,0x69c7b9,0xc0fff0,0x31607c,0x183458,0x101932,0x080c20]
+        case .harbor: [0x354b85,0xf39786,0xffd997,0xffefb5,0x626796,0x304975,0x193655,0x0c203c]
+        case .orbit: [0x0b0625,0x492c72,0xe188a1,0xffdfa7,0x804779,0x472e62,0x241840,0x120c2b]
         case .afterglow: [0x303b81,0xfb8191,0xffcb82,0xfff3bd,0xcf6074,0x923769,0x50205c,0x241943]
         case .breeze: [0x024b80,0x4abcbe,0xc0f4dc,0xffffda,0x3daaaa,0x147f94,0x155270,0x052943]
         case .moon: [0x080d32,0x473b91,0xdf94c4,0xffe6f4,0x744895,0x493577,0x211c57,0x080f34]
@@ -54,14 +61,44 @@ struct DuneCanvas: View {
             let sunY = 0.36 + 0.12*sin(t/24)
             let sun = point(sunX,sunY)
             context.fill(sky,with:.radialGradient(Gradient(colors:[colors[3].opacity(0.52),.clear]),center:sun,startRadius:h*0.06,endRadius:h*0.48))
-            if scene == .moon || scene == .neon || scene == .afterglow {
+            if scene == .aurora || scene == .orbit || scene == .moon || scene == .neon || scene == .afterglow {
                 for i in 1...96 {
                     let x = (random(i)+t*0.0007).truncatingRemainder(dividingBy:1)
                     let y = random(i+170)*0.46
                     disk(x,y,0.0008+random(i+30)*0.0016,.white.opacity((0.55+0.38*sin(t*0.9+Double(i)))*(1-y)))
                 }
             }
-            disk(sunX,sunY,scene == .moon ? 0.077 : 0.11,colors[3])
+            if scene == .aurora {
+                for band in 0...1 {
+                    let phase = Double(band)*2 + t*0.19
+                    let tint = band == 0 ? Color.mint : Color.purple
+                    for i in 0...180 {
+                        let x = Double(i)/180
+                        let y = 0.29 + 0.09*sin(6*x+phase) + 0.045*sin(13*x-phase)
+                        let top = point(x+0.07,y-0.31-0.04*sin(39*x+phase))
+                        let base = point(x,y)
+                        var ray = Path()
+                        ray.move(to:top)
+                        ray.addLine(to:base)
+                        let alpha = 0.17 + 0.1*sin(17*x+phase)
+                        let glow = Gradient(colors:[.clear,tint.opacity(alpha),.clear])
+                        context.stroke(ray,with:.linearGradient(glow,startPoint:top,endPoint:base),lineWidth:w/65)
+                    }
+                }
+            } else if scene == .orbit {
+                var planet = context
+                planet.translateBy(x:w*0.58,y:h*(0.29+0.035*sin(t/8)))
+                planet.rotate(by:.radians(-0.25))
+                let ring = Path(ellipseIn:CGRect(x:-h*0.36,y:-h*0.057,width:h*0.72,height:h*0.114))
+                planet.stroke(ring,with:.color(colors[3].opacity(0.65)),lineWidth:h*0.019)
+                let body = Path(ellipseIn:CGRect(x:-h*0.15,y:-h*0.15,width:h*0.3,height:h*0.3))
+                planet.fill(body,with:.radialGradient(Gradient(colors:[colors[3],colors[2],colors[5]]),center:CGPoint(x:-h*0.08,y:-h*0.1),startRadius:0,endRadius:h*0.26))
+                planet.clip(to:Path(CGRect(x:-h/2,y:0,width:h,height:h)))
+                planet.stroke(ring,with:.color(colors[3].opacity(0.85)),lineWidth:h*0.019)
+                disk(0.58+0.26*cos(t/9),0.29+0.11*sin(t/9),0.023,colors[3])
+            } else {
+                disk(sunX,sunY,scene == .moon ? 0.077 : 0.11,colors[3])
+            }
             if scene == .blossom || scene == .snow {
                 var peak = Path()
                 peak.move(to:point(0.18,0.61))
@@ -87,7 +124,7 @@ struct DuneCanvas: View {
                 for j in 0...112 {
                     let x = Double(j)/112
                     let wave = 0.078*sin(6*x+phase)+0.029*cos(12*x-phase*1.35)
-                    let offset = scene == .breeze ? wave*0.32 + 0.013*sin(23*x+t*0.45+k) : wave
+                    let offset = (scene == .breeze || scene == .harbor) ? wave*0.32 + 0.013*sin(23*x+t*0.45+k) : wave
                     ridge.addLine(to:point(x,y+offset))
                 }
                 ridge.addLine(to:point(1,1)); ridge.closeSubpath()
@@ -105,7 +142,28 @@ struct DuneCanvas: View {
                     }
                 }
             }
-            if scene == .breeze {
+            if scene == .harbor {
+                var cape = Path()
+                cape.move(to:point(0,0.48))
+                cape.addQuadCurve(to:point(0.51,0.68),control:point(0.38,0.41))
+                cape.addLine(to:point(0,0.72))
+                context.fill(cape,with:.color(colors[7]))
+                var tower = Path()
+                tower.move(to:point(0.22,0.51))
+                tower.addLine(to:point(0.232,0.292))
+                tower.addLine(to:point(0.254,0.292))
+                tower.addLine(to:point(0.266,0.51))
+                context.fill(tower,with:.color(colors[7]))
+                let lamp = point(0.243,0.315)
+                let end = 0.243+0.78*cos(t*0.55)
+                var beam = Path()
+                beam.move(to:lamp)
+                beam.addLine(to:point(end,0.19))
+                beam.addLine(to:point(end,0.37))
+                context.fill(beam,with:.linearGradient(Gradient(colors:[colors[3].opacity(0.8),.clear]),startPoint:lamp,endPoint:point(end,0.28)))
+                disk(0.243,0.315,0.014,colors[3])
+            }
+            if scene == .breeze || scene == .harbor {
                 for i in 0..<80 {
                     let y = 0.56+0.42*random(i)
                     let x = sunX+(random(200+i)-0.5)*(y-0.29)+0.015*sin(t+Double(i))

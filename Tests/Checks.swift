@@ -3,6 +3,21 @@ import Foundation
 @main struct Checks {
     static func main() async throws {
         precondition(Library.appearance("Donker") == "Dark" && Library.appearance("Licht") == "Light")
+        let library = Library()
+        let album = Album(name:"Favorites")
+        let prior = library.albums
+        defer { library.albums = prior }
+        library.albums.append(album)
+        library.show(album.key)
+        precondition(library.items.isEmpty && !library.online)
+        for photo in Photo.picks { library.toggleMembership(photo,in:album) }
+        precondition(Library().albums.last?.photos == Array(Photo.picks.reversed()))
+        library.selected = Photo.picks[0]
+        library.toggleMembership(library.selected,in:album)
+        precondition(library.items.count == 3 && library.selected == library.items.first)
+        library.deleteAlbum(album)
+        precondition(library.section == "Home" && Library().albums.count == prior.count)
+        print("OK: collection storage, selection, removal and deletion")
         let old = Photo(title:"Avondgloed",group:"Duinlicht",url:Photo.picks[0].url)
         precondition(Library.restore(old) == Photo.picks[0])
         let favorite = Photo(title:"Bergmeer",group:"Natuur",url:URL(string:"https://images.unsplash.com/photo-example")!)

@@ -108,9 +108,48 @@ enum Network {
 
 }
 
+struct Album: Codable, Identifiable {
+    var id = UUID()
+    var name: String
+    var photos: [Photo] = []
+    var key: String { "album-" + id.uuidString }
+}
+struct AlbumDraft: Identifiable {
+    var id = UUID()
+    var original: Album?
+    var photo: Photo?
+}
+
 @MainActor @Observable final class Library {
+    var draft: AlbumDraft?
+    var deleting: Album?
+    var albums: [Album] = loadAlbums() {
+        didSet {
+            if let data = try? JSONEncoder().encode(albums) {
+                UserDefaults.standard.set(data, forKey:"photoAlbums")
+            }
+        }
+    }
+    static func loadAlbums() -> [Album] {
+        guard let data = UserDefaults.standard.data(forKey:"photoAlbums"),
+              var list = try? JSONDecoder().decode([Album].self, from:data) else { return [] }
+        for i in list.indices { list[i].photos = list[i].photos.map(restore) }
+        return list
+    }
+    var album: Album? { albums.first { $0.key == section } }
+    func toggleMembership(_ photo: Photo, in album: Album) {
+        guard let i = albums.firstIndex(where:{ $0.id == album.id }) else { return }
+        if albums[i].photos.contains(where:{ $0.id == photo.id }) {
+            albums[i].photos.removeAll { $0.id == photo.id }
+            if !filtering, section == album.key, selected.id == photo.id, let first = items.first { selected = first }
+        } else { albums[i].photos.insert(photo, at:0) }
+    }
+    func deleteAlbum(_ album: Album) {
+        if section == album.key { show("Home") }
+        albums.removeAll { $0.id == album.id }
+    }
     var live = LiveEngine()
-    var section = "Popular"
+    var section = "Home"
     var selected = Photo.picks[0]
     var favorites = read("favorites") { didSet { save(favorites,"favorites") } }
     var history = read("history") { didSet { save(history,"history") } }
@@ -119,7 +158,7 @@ enum Network {
     var message = ""
     var query = ""
     var filtering:Bool { !query.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty }
-    var heading:String { filtering ? "Search Results" : section }
+    var heading:String { filtering ? "Search Results" : (album?.name ?? section) }
     var online:Bool {
         filtering || ["Popular","Latest","Random"].contains(section) || Topic.all.contains { $0.id == section }
     }
@@ -215,7 +254,7 @@ enum Network {
         case "Favorites": favorites
         case "History": history
         case "Imported": imported
-        default: []
+        default: album?.photos ?? []
         }
     }
     func show(_ name:String) {

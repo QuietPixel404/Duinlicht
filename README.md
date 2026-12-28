@@ -192,3 +192,7 @@ By [QuietPixel](https://github.com/QuietPixel404) · macOS 14 or later · SwiftU
 The source code and original artwork are available under the [MIT license](LICENSE). Wallhaven images belong to their respective creators and are not bundled with Duinlicht. See [Wallhaven’s terms](https://www.whvn.cc/terms) before reusing them.
 
 Duinlicht is an independent project based on [Unsplash Wallpapers](https://github.com/soroushchehresa/unsplash-wallpapers). The original license notice is included.
+
+## Security
+
+For suspected vulnerabilities, follow the [private reporting instructions](SECURITY.md).

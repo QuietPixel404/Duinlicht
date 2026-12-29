@@ -11,21 +11,25 @@ struct LiveSurface:View {
     @LiveState private var offset = 0.0
     @LiveState private var start = Date()
     private var running:Bool {
-        moving && !engine.asleep && !engine.locked && (!desktop || engine.pauseReason == nil)
+        moving && !engine.asleep && !engine.locked && (desktop ? engine.pauseReason == nil : !engine.galleryMinimized)
     }
     var body:some View {
         switch item {
         case .landscape(let scene):
-            TimelineView(.animation(minimumInterval:1.0/20,paused:!running)) { tick in
-                DuneCanvas(scene:scene,time:offset+(running ? tick.date.timeIntervalSince(start)*engine.speed : 0))
-            }
-            .onChange(of:running) { _, now in
-                if !now { offset += Date().timeIntervalSince(start)*engine.speed }
-                start = Date()
-            }
-            .onChange(of:engine.speed) { old,_ in
-                if running { offset += Date().timeIntervalSince(start)*old }
-                start = Date()
+            if desktop {
+                DuneCanvas(scene:scene,time:engine.desktopClock.time)
+            } else {
+                TimelineView(.animation(minimumInterval:engine.mode.interval,paused:!running)) { tick in
+                    DuneCanvas(scene:scene,time:offset+(running ? tick.date.timeIntervalSince(start)*engine.speed : 0))
+                }
+                .onChange(of:running) { _, now in
+                    if !now { offset += Date().timeIntervalSince(start)*engine.speed }
+                    start = Date()
+                }
+                .onChange(of:engine.speed) { old,_ in
+                    if running { offset += Date().timeIntervalSince(start)*old }
+                    start = Date()
+                }
             }
         case .video(let file):
             MovieLoop(file:file,playing:running).background(.black)
@@ -143,7 +147,7 @@ struct LiveGallery: View {
                         HStack {
                             Image(systemName:"waveform").foregroundStyle(Color.accentColor)
                             Text(active.name).lineLimit(1).font(.headline)
-                            Text(engine.pauseReason ?? "Playing on desktop").foregroundStyle(.secondary)
+                            Text(engine.pauseReason ?? (active.category == "My Videos" ? "Playing on desktop" : "Playing · up to \(engine.mode.rawValue) fps")).foregroundStyle(.secondary)
                             Spacer()
                             Button(engine.manual ? "Resume":"Pause") { engine.manual.toggle() }
                             Button("Stop") { engine.stop() }

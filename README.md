@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/QuietPixel404/Duinlicht/releases/download/v5.0.1/Duinlicht-5.0.1-arm64.zip"><img src="Docs/get-mac.svg" height="48" alt="Download Duinlicht 5.0.1 for Mac"></a>
+  <a href="https://github.com/QuietPixel404/Duinlicht/releases/download/v5.1.4/Duinlicht-5.1.4-arm64.zip"><img src="Docs/get-mac.svg" height="48" alt="Download Duinlicht 5.1.4 for Mac"></a>
   &nbsp;
   <a href="https://github.com/QuietPixel404/Duinlicht/raw/refs/heads/main/Docs/duinlicht-5.mp4"><img src="Docs/demo-link.svg" height="48" alt="Open or download the 21-second demo (MP4)"></a>
 </p>
@@ -32,16 +32,21 @@
   <a href="https://github.com/QuietPixel404/Duinlicht/raw/refs/heads/main/Docs/duinlicht-5.mp4">Full demo · MP4 · 21 seconds · 4.8 MB</a>
 </p>
 
+## New in 5.1.4
+
+Live wallpapers now keep moving smoothly when you minimize the gallery. Choose Eco, Balanced or Smooth in **Settings → Live Studio**. [See the fixes and performance changes](Docs/release-5.1.4.md).
+
+
 ## Installation
 
-1. [Download Duinlicht 5.0.1 for Apple Silicon](https://github.com/QuietPixel404/Duinlicht/releases/download/v5.0.1/Duinlicht-5.0.1-arm64.zip) and unzip it.
+1. [Download Duinlicht 5.1.4 for Apple Silicon](https://github.com/QuietPixel404/Duinlicht/releases/download/v5.1.4/Duinlicht-5.1.4-arm64.zip) and unzip it.
 2. Drag **Duinlicht.app** into **Applications** and open it. Look for the photo icon in the menu bar.
 3. Choose **Live Studio** for motion or **Popular** for photos. Preview a wallpaper before applying it.
 
 > [!NOTE]
 > The app is signed locally and has not been notarized by Apple. macOS may block it on first launch. You can also [build from source](#build-from-source).
 
-[Release notes](https://github.com/QuietPixel404/Duinlicht/releases/tag/v5.0.1) · [Verify the download](#verify-the-download) · [Keyboard shortcuts](#keyboard-shortcuts)
+[Release notes](https://github.com/QuietPixel404/Duinlicht/releases/tag/v5.1.4) · [Verify the download](#verify-the-download) · [Keyboard shortcuts](#keyboard-shortcuts)
 
 ## Wallhaven
 
@@ -160,7 +165,7 @@ Wallhaven receives your search terms and filters. Duinlicht translates a few com
 
 ## Verify the download
 
-To verify the archive, download [SHA256SUMS](https://github.com/QuietPixel404/Duinlicht/releases/download/v5.0.1/SHA256SUMS) into the same folder and run `shasum -a 256 -c SHA256SUMS` there.
+To verify the archive, download [SHA256SUMS](https://github.com/QuietPixel404/Duinlicht/releases/download/v5.1.4/SHA256SUMS) into the same folder and run `shasum -a 256 -c SHA256SUMS` there.
 
 ## Build from source
 

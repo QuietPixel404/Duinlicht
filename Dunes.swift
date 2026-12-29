@@ -36,10 +36,41 @@ enum Landscape: String, CaseIterable, Identifiable {
 }
 
 struct DuneCanvas: View {
+    // Stable scene geometry shared by all displays and previews.
+    nonisolated private static let seeds: [Double] = (0..<1200).map { i in
+        let v = sin(Double(i)*127.1+311.7)*43758.5453
+        return v-floor(v)
+    }
+    private struct Drop {
+        let x, y, depth, phase: Double
+        let group: Int
+    }
+    private static let drops: [Drop] = (1...88).map { i in
+        Drop(x:seeds[i],y:seeds[230+i],depth:seeds[i+58]+0.5,
+             phase:Double(i),group:Int(seeds[i+58]*8))
+    }
+    private struct Skyline {
+        var towers = [Path(),Path()]
+        var roofs = [Path(),Path()]
+        var lights = Array(repeating:Array(repeating:Path(),count:24),count:2)
+        init() {
+            for i in 0..<38 {
+                let x = Double(i)/38, y = 0.22+seeds[i]*0.42
+                let color = i%2
+                towers[color].addRect(CGRect(x:x,y:y,width:1.0/38,height:1-y))
+                roofs[color].addRect(CGRect(x:x,y:y,width:1.0/38,height:0.004))
+                for j in 0..<12 where seeds[j+i*31]>0.42 {
+                    let phase = Int((Double(i+j)*12 / .pi).rounded())%24
+                    lights[color][phase].addRect(CGRect(x:x+0.005,y:y+0.023*Double(j+1),width:0.009,height:0.006))
+                }
+            }
+        }
+    }
+    private static let skyline = Skyline()
     let scene: Landscape
     let time: Double
     var body: some View {
-        Canvas { context, size in
+        Canvas(opaque:true) { context, size in
             let w = size.width, h = size.height
             guard w > 0, h > 0 else { return }
             let colors = scene.palette.map { n in
@@ -51,10 +82,7 @@ struct DuneCanvas: View {
                 let r = radius*h
                 context.fill(Path(ellipseIn:CGRect(x:x*w-r,y:y*h-r,width:2*r,height:2*r)),with:.color(color))
             }
-            func random(_ i:Int) -> Double {
-                let v = sin(Double(i)*127.1+311.7)*43758.5453
-                return v-floor(v)
-            }
+            func random(_ i:Int) -> Double { Self.seeds[i] }
             let sky = Path(CGRect(origin:.zero,size:size))
             context.fill(sky,with:.linearGradient(Gradient(colors:Array(colors.prefix(3))),startPoint:.zero,endPoint:point(0,0.64)))
             let sunX = scene == .breeze || scene == .blossom ? 0.31 : 0.69
@@ -132,13 +160,15 @@ struct DuneCanvas: View {
                 context.stroke(ridge,with:.color(colors[3].opacity(scene == .amber ? 0.48 : 0.1)),lineWidth:h*0.002)
             }
             if scene == .neon {
-                for i in 0..<38 {
-                    let x = Double(i)/38, y = 0.22+random(i)*0.42
-                    context.fill(Path(CGRect(x:x*w,y:y*h,width:w/36,height:h)),with:.color(colors[6+i%2]))
-                    let light = i%2 == 0 ? Color.cyan : Color.pink
-                    context.fill(Path(CGRect(x:x*w,y:y*h,width:w/38,height:h*0.004)),with:.color(light))
-                    for j in 0..<12 where random(j+i*31)>0.42 {
-                        context.fill(Path(CGRect(x:(x+0.005)*w,y:(y+0.023*Double(j+1))*h,width:w*0.009,height:h*0.006)),with:.color(light.opacity(0.45+0.35*sin(t+Double(i+j)))))
+                var city = context
+                city.scaleBy(x:w,y:h)
+                for i in 0..<2 {
+                    city.fill(Self.skyline.towers[i],with:.color(colors[6+i]))
+                    let light = i == 0 ? Color.cyan : Color.pink
+                    city.fill(Self.skyline.roofs[i],with:.color(light))
+                    for (phase, windows) in Self.skyline.lights[i].enumerated() {
+                        let brightness = 0.45+0.35*sin(t+Double(phase)*2 * .pi/24)
+                        city.fill(windows,with:.color(light.opacity(brightness)))
                     }
                 }
             }
@@ -170,17 +200,26 @@ struct DuneCanvas: View {
                     context.fill(Path(ellipseIn:CGRect(x:x*w,y:y*h,width:w*random(99+i)*0.043,height:h*0.0028)),with:.color(.white.opacity(0.27+0.26*sin(t*1.4+Double(i)))))
                 }
             }
-            if [.snow,.neon,.blossom,.afterglow].contains(scene) {
+            if scene == .neon {
+                var rain = Array(repeating:Path(),count:8)
+                for drop in Self.drops {
+                    let y = (drop.y+t*drop.depth*0.4).truncatingRemainder(dividingBy:1.04)
+                    let x = drop.x+0.035*sin(t*0.5+drop.phase)-0.04*y
+                    rain[drop.group].move(to:point(x,y))
+                    rain[drop.group].addLine(to:point(x-0.002,y+0.036))
+                }
+                for (i,path) in rain.enumerated() {
+                    let depth = 0.5+(Double(i)+0.5)/8
+                    context.stroke(path,with:.color(.cyan.opacity(depth*0.22)),lineWidth:h*0.0013)
+                }
+            }
+            if [.snow,.blossom,.afterglow].contains(scene) {
                 for i in 1...88 {
                     let depth = random(i+58)+0.5
-                    let v = scene == .neon ? 0.4 : 0.039
+                    let v = 0.039
                     let y = (random(230+i)+t*depth*v).truncatingRemainder(dividingBy:1.04)
                     let x = random(i)+0.035*sin(t*0.5+Double(i))-0.04*y
-                    if scene == .neon {
-                        var rain = Path()
-                        rain.move(to:point(x,y)); rain.addLine(to:point(x-0.002,y+0.036))
-                        context.stroke(rain,with:.color(.cyan.opacity(depth*0.22)),lineWidth:h*0.0013)
-                    } else if scene == .blossom {
+                    if scene == .blossom {
                         var petal = context
                         petal.translateBy(x:x*w,y:y*h); petal.rotate(by:.radians(t*depth+Double(i)))
                         petal.fill(Path(ellipseIn:CGRect(x:0,y:0,width:h*0.014*depth,height:h*0.007)),with:.color(.white.opacity(0.66)))

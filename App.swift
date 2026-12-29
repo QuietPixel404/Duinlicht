@@ -7,6 +7,7 @@ import ServiceManagement
     var body: some Scene {
         Window("Duinlicht",id:"gallery") {
             Gallery(model:library)
+                .background(GalleryWindowReader(engine:library.live))
                 .environment(\.locale, Locale(identifier:"en"))
                 .preferredColorScheme(library.scheme)
                 .onAppear { NSApp.activate(ignoringOtherApps:true) }
@@ -41,6 +42,13 @@ struct QuickMenu: View {
         if model.live.active != nil {
             if model.live.cycling { Text("Day Cycle · " + (model.live.active?.name ?? "")) }
             Button(model.live.manual ? "Resume Live Wallpaper" : "Pause Live Wallpaper") { model.live.manual.toggle() }
+            if case .landscape = model.live.active {
+                Button("Copy Playback Stats") {
+                    let pasteboard = NSPasteboard.general
+                    pasteboard.clearContents()
+                    pasteboard.setString(model.live.desktopClock.report,forType:.string)
+                }
+            }
             Button("Stop Live Wallpaper") { model.live.stop() }
         }
         Button("Random Wallpaper") {
@@ -317,6 +325,13 @@ struct Preferences: View {
                     Text("While Duinlicht is running, it rotates through your favorites. If you have none, it uses the built-in collection.").foregroundStyle(.secondary)
                 }
                 Section("Live Studio") {
+                    Picker("Scene frame rate",selection:$model.live.mode) {
+                        ForEach(PlaybackMode.allCases,id:\.self) { mode in
+                            Text("\(mode.label) · \(mode.rawValue) fps").tag(mode)
+                        }
+                    }
+                    Text("Eco uses fewer frames without slowing motion. Imported videos keep their original frame rate.").foregroundStyle(.secondary)
+                    Toggle("Pause when all desktops are covered",isOn:$model.live.pauseHidden)
                     Toggle("Pause on battery",isOn:$model.live.batteryPause)
                     Toggle("Pause for full-screen apps",isOn:$model.live.fullPause)
                     Text("Desktop motion pauses when your Mac locks. Live playback takes priority over photo rotation.").foregroundStyle(.secondary)
@@ -326,7 +341,28 @@ struct Preferences: View {
                     Text("Press ⌘F to search Wallhaven. Your search terms are sent to Wallhaven. Only landscape images of at least 3840 × 2160 are shown.").foregroundStyle(.secondary)
                 }
             }.formStyle(.grouped)
-        }.frame(width:490,height:560).preferredColorScheme(model.scheme)
+        }.frame(width:510,height:610).preferredColorScheme(model.scheme)
     }
 }
 private typealias LocalState<Value> = SwiftUI.State<Value>
+
+private struct GalleryWindowReader: NSViewRepresentable {
+    let engine: LiveEngine
+    final class Reader: NSView {
+        weak var engine: LiveEngine?
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            guard let window else { return }
+            DispatchQueue.main.async { [weak self, weak window] in
+                guard let window, self?.window === window else { return }
+                self?.engine?.observeGallery(window)
+            }
+        }
+    }
+    func makeNSView(context: Context) -> Reader {
+        let view = Reader()
+        view.engine = engine
+        return view
+    }
+    func updateNSView(_ view: Reader, context: Context) { view.engine = engine }
+}

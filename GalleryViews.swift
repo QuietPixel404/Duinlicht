@@ -44,6 +44,9 @@ struct PhotoTile: View {
         .onHover { hovering = $0 }
         .animation(reduceMotion ? nil : .easeOut(duration:0.16),value:hovering)
         .contextMenu {
+            if let page = photo.wallhavenPage {
+                Link(destination:page) { Label("Open on Wallhaven",systemImage:"arrow.up.right.square") }
+            }
             Button("Set as Wallpaper",systemImage:"desktopcomputer") { model.apply(photo) }.disabled(model.busy)
             Button(favorite ? "Remove from Favorites" : "Add to Favorites",systemImage:"heart") { model.toggle(photo) }
             Menu("Collections") { Membership(model:model,photo:photo) }
@@ -73,6 +76,16 @@ struct FeaturedPhoto: View {
     var body: some View {
         PreviewImage(photo:photo,width:1800)
             .aspectRatio(2.0,contentMode:.fit)
+            .overlay(alignment:.topLeading) {
+                if let page = photo.wallhavenPage {
+                    Link(destination:page) {
+                        Label("Open on Wallhaven",systemImage:"arrow.up.right.square")
+                            .font(.callout.weight(.semibold)).foregroundStyle(.white)
+                            .padding(.horizontal,12).frame(height:34)
+                            .background(.black.opacity(0.65),in:Capsule())
+                    }.buttonStyle(.plain).help(page.absoluteString).padding(16)
+                }
+            }
             .overlay(alignment:.topTrailing) {
                 if model.items.count > 1 {
                     HStack(spacing:0) {

@@ -173,7 +173,7 @@ struct FramePacer {
 
     var report: String {
         """
-        Duinlicht 5.1.4 | Desktop clock | \(backgroundTimer != nil ? "minimized · dispatch" : link == nil ? (fallback == nil ? "paused" : "timer") : "display link")
+        Duinlicht 5.1.5 | Desktop clock | \(backgroundTimer != nil ? "minimized · dispatch" : link == nil ? (fallback == nil ? "paused" : "timer") : "display link")
         Target: \(Int((1/pacer.interval).rounded())) fps
         Frame updates: \(frames)
         Active seconds: \(String(format:"%.1f",elapsed))

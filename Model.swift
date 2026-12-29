@@ -12,6 +12,18 @@ struct Photo: Codable, Identifiable, Hashable, Sendable {
     var thumbnail: URL?
     var id: String { url.absoluteString }
 
+    // Derive the link so saved favorites keep their original Codable and Hashable identity.
+    var wallhavenPage: URL? {
+        guard url.host == "w.wallhaven.cc", url.scheme == "https" else { return nil }
+        let prefix = "Wallhaven · "
+        let filename = url.deletingPathExtension().lastPathComponent
+        let key = credit.hasPrefix(prefix) ? String(credit.dropFirst(prefix.count)) :
+            (filename.hasPrefix("wallhaven-") ? String(filename.dropFirst(10)) : "")
+        guard !key.isEmpty, key.utf8.count <= 32,
+              key.utf8.allSatisfy({ (48...57).contains($0) || (97...122).contains($0) }) else { return nil }
+        return URL(string:"https://wallhaven.cc/w/" + key)
+    }
+
     static let picks = ["Afterglow","Sea Breeze","Moonlight","Amber"].enumerated().compactMap { i, name -> Photo? in
         let file = "dune-\(i)"
         let url = Bundle.main.url(forResource:file,withExtension:"png") ??

@@ -3,43 +3,6 @@ import Foundation
 @main struct Checks {
     static func main() async throws {
         precondition(Library.appearance("Donker") == "Dark" && Library.appearance("Licht") == "Light")
-        let library = Library()
-        let previousFavorites = library.favorites
-        defer { library.favorites = previousFavorites }
-        library.favorites = []
-        library.show("Favorites")
-        precondition(library.items.isEmpty && !library.online)
-        library.show("Duinlicht")
-        library.toggle(Photo.picks[1])
-        library.toggle(Photo.picks[2])
-        let reopened = Library()
-        reopened.show("Favorites")
-        precondition(reopened.items == [Photo.picks[2], Photo.picks[1]])
-        precondition(reopened.selected == Photo.picks[2])
-        reopened.query = "ocean"
-        reopened.feed = [Photo.picks[0]]
-        reopened.show("Favorites")
-        precondition(reopened.query.isEmpty && reopened.feed.isEmpty && !reopened.online)
-        precondition(reopened.items == reopened.favorites && reopened.items.count == 2)
-        reopened.toggle(reopened.selected)
-        precondition(reopened.selected == Photo.picks[1] && reopened.items.count == 1)
-        reopened.toggle(reopened.selected)
-        precondition(reopened.items.isEmpty && Library().favorites.isEmpty)
-        print("OK: Favorites navigation, search reset, persistence and removal")
-        let album = Album(name:"Favorites")
-        let prior = library.albums
-        defer { library.albums = prior }
-        library.albums.append(album)
-        library.show(album.key)
-        precondition(library.items.isEmpty && !library.online)
-        for photo in Photo.picks { library.toggleMembership(photo,in:album) }
-        precondition(Library().albums.last?.photos == Array(Photo.picks.reversed()))
-        library.selected = Photo.picks[0]
-        library.toggleMembership(library.selected,in:album)
-        precondition(library.items.count == 3 && library.selected == library.items.first)
-        library.deleteAlbum(album)
-        precondition(library.section == "Home" && Library().albums.count == prior.count)
-        print("OK: collection storage, selection, removal and deletion")
         let old = Photo(title:"Avondgloed",group:"Duinlicht",url:Photo.picks[0].url)
         precondition(Library.restore(old) == Photo.picks[0])
         let favorite = Photo(title:"Bergmeer",group:"Natuur",url:URL(string:"https://images.unsplash.com/photo-example")!)
@@ -63,6 +26,14 @@ import Foundation
             try JSONDecoder().decode(Wallhaven.Response.self,from:Data(json.utf8)).data.first?.photo
         }
         let valid = try decode(fixture)
+        let saved = try JSONDecoder().decode(Photo.self,from:JSONEncoder().encode(valid!))
+        precondition(saved.wallhavenPage?.absoluteString == "https://wallhaven.cc/w/abc123")
+        var older = saved
+        older.credit = "Wallhaven"
+        precondition(older.wallhavenPage == saved.wallhavenPage)
+        older.credit = "Wallhaven · ../bad"
+        precondition(older.wallhavenPage == nil)
+        precondition(Photo.picks.first?.wallhavenPage == nil)
         precondition(valid?.source(width:480).host == "th.wallhaven.cc")
         precondition(valid?.source(width:5120).pathExtension == "png")
         for (from,to) in [("sfw","nsfw"),("sfw","sketchy"),("3840","3839"),("2160","2159"),

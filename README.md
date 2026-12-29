@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/QuietPixel404/Duinlicht/releases/download/v5.1.4/Duinlicht-5.1.4-arm64.zip"><img src="Docs/get-mac.svg" height="48" alt="Download Duinlicht 5.1.4 for Mac"></a>
+  <a href="https://github.com/QuietPixel404/Duinlicht/releases/download/v5.1.5/Duinlicht-5.1.5-arm64.zip"><img src="Docs/get-mac.svg" height="48" alt="Download Duinlicht 5.1.5 for Mac"></a>
   &nbsp;
   <a href="https://github.com/QuietPixel404/Duinlicht/raw/refs/heads/main/Docs/duinlicht-5.mp4"><img src="Docs/demo-link.svg" height="48" alt="Open or download the 21-second demo (MP4)"></a>
 </p>
@@ -31,6 +31,10 @@
   <br>
   <a href="https://github.com/QuietPixel404/Duinlicht/raw/refs/heads/main/Docs/duinlicht-5.mp4">Full demo · MP4 · 21 seconds · 4.8 MB</a>
 </p>
+
+## New in 5.1.5
+
+Choose **Open on Wallhaven** in the large preview or right-click a wallpaper to visit its original page. [Release notes](Docs/release-5.1.5.md).
 
 ## New in 5.1.4
 

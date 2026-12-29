@@ -1,29 +1,57 @@
-<h1 align="center">Duinlicht 5.0 for macOS</h1>
+<h1 align="center">Duinlicht</h1>
 
 <p align="center">
-  Search <strong>Wallhaven in 4K+</strong>, save your favorites and set a new wallpaper without leaving Duinlicht.<br>
-  Switch to Live Studio for ten animated scenes that work offline.
+  <strong>4K photos and live wallpapers for Mac</strong><br>
+  Browse Wallhaven, play a video on your desktop or let the scenery change with the day.
 </p>
 
 <p align="center">
-  <a href="https://github.com/QuietPixel404/Duinlicht/releases/download/v5.0/Duinlicht-5.0-arm64.zip"><strong>Download for Apple Silicon · macOS 14+</strong></a> &nbsp; · &nbsp;
-  <a href="#build-from-source">Build from source</a> &nbsp; · &nbsp;
-  <a href="https://github.com/QuietPixel404/Duinlicht/releases/tag/v5.0">Release notes</a>
+  <a href="https://github.com/QuietPixel404/Duinlicht/releases/download/v5.0/Duinlicht-5.0-arm64.zip"><img src="Docs/get-mac.svg" height="48" alt="Download Duinlicht 5.0 for Mac"></a>
+  &nbsp;
+  <a href="https://github.com/QuietPixel404/Duinlicht/raw/refs/heads/main/Docs/duinlicht-5.mp4"><img src="Docs/demo-link.svg" height="48" alt="Open or download the 21-second demo (MP4)"></a>
 </p>
-
-[![Duinlicht’s Wallhaven gallery in dark mode with a blue night sky reflected in water and ten landscape thumbnails](Docs/wallhaven-5.png)](Docs/wallhaven-5.png)
 
 <p align="center">
-  <strong>Wallhaven in Duinlicht</strong> &nbsp; · &nbsp; 5640 × 2400 &nbsp; · &nbsp;
-  <a href="https://wallhaven.cc/w/po5x6e">View featured wallpaper</a> &nbsp; · &nbsp;
-  <a href="https://wallhaven.cc/search?q=landscape&amp;atleast=3840x2160&amp;purity=100">Browse 4K landscapes ↗</a>
+  Free &amp; open source &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 14+ &nbsp; · &nbsp; No account required
 </p>
 
-## Explore Wallhaven
+<p align="center">
+  <a href="#installation">Install</a> &nbsp; · &nbsp;
+  <a href="#wallhaven">Wallhaven</a> &nbsp; · &nbsp;
+  <a href="#live-studio">Live Studio</a> &nbsp; · &nbsp;
+  <a href="#faq">FAQ</a> &nbsp; · &nbsp;
+  <a href="https://github.com/QuietPixel404/Duinlicht/issues">Get help</a>
+</p>
 
-Press **⌘F** in the gallery and try *landscape*, *northern lights* or *noorderlicht*. Browse **Popular**, **Latest** or **Random** without an account or API key. Duinlicht shows landscape images of at least 3840 × 2160 pixels that Wallhaven marks as safe for work.
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="Docs/wallhaven-5.png">
+    <img src="Docs/demo-5.webp" width="720" alt="Duinlicht demo showing the Wallhaven photo gallery, Saturn Rise, Beacon Bay, Neon Quay and Petal Pass">
+  </picture>
+  <br>
+  <a href="https://github.com/QuietPixel404/Duinlicht/raw/refs/heads/main/Docs/duinlicht-5.mp4">Full demo · MP4 · 21 seconds · 4.8 MB</a>
+</p>
 
-Use the arrows to compare images, click the heart to save a favorite or choose **Set as Wallpaper**. In **Settings**, choose hourly, daily or weekly rotation to cycle through your favorites.
+## Installation
+
+1. [Download Duinlicht 5.0 for Apple Silicon](https://github.com/QuietPixel404/Duinlicht/releases/download/v5.0/Duinlicht-5.0-arm64.zip) and unzip it.
+2. Drag **Duinlicht.app** into **Applications** and open it. Look for the photo icon in the menu bar.
+3. Choose **Live Studio** for motion or **Popular** for photos. Preview a wallpaper before applying it.
+
+> [!NOTE]
+> The app is signed locally and has not been notarized by Apple. macOS may block it on first launch. You can also [build from source](#build-from-source).
+
+[Release notes](https://github.com/QuietPixel404/Duinlicht/releases/tag/v5.0) · [Verify the download](#verify-the-download) · [Keyboard shortcuts](#keyboard-shortcuts)
+
+## Wallhaven
+
+[![Wallhaven in Duinlicht with a blue night sky reflected in water and ten landscape previews](Docs/wallhaven-5.png)](Docs/wallhaven-5.png)
+
+Press **⌘F** in the gallery and try *northern lights* or *noorderlicht*. Browse **Popular**, **Latest** or **Random** for landscapes of at least 3840 × 2160 pixels that Wallhaven marks as safe for work.
+
+Use the arrows to compare images, click the heart to save a favorite or choose **Set as Wallpaper**. In **Settings**, rotate your favorites hourly, daily or weekly.
+
+[View the featured wallpaper](https://wallhaven.cc/w/po5x6e) · [Explore 4K landscapes on Wallhaven](https://wallhaven.cc/search?q=landscape&atleast=3840x2160&purity=100)
 
 <details>
 <summary>Wallpaper credits and preview details</summary>
@@ -36,24 +64,18 @@ All wallpapers belong to their respective creators.
 
 </details>
 
-## New in 5.0
-
-- **Home** puts your favorites, history and collections below a live preview. Select a scene and choose **Open in Studio** to adjust it.
-- **Three new scenes** bring the collection to ten. Follow the lighthouse beam in Beacon Bay, watch a moon orbit in Saturn Rise, or try Polar Lights.
-- **Personal collections** let one photo appear in several groups without duplicating files.
-- **Day Cycle** changes the scene four times a day and resumes when you reopen the app.
-
-| [Home](#home-and-collections) | [Live Studio](#live-studio) | [Collections](#home-and-collections) |
-| --- | --- | --- |
-| [![Home with Polar Lights and the library](Docs/home-5.png)](Docs/home-5.png) | [![Saturn Rise and Day Cycle](Docs/studio-5.png)](Docs/studio-5.png) | [![Golden Hour photo collection](Docs/collection-5.png)](Docs/collection-5.png) |
-
-*These previews show the app’s SwiftUI content panes with a sample library. The sidebar and window controls are omitted.*
-
-[Installation](#installation) · [5K gallery](#gallery) · [Shortcuts](#keyboard-shortcuts) · [FAQ](#faq) · [Report an issue](https://github.com/QuietPixel404/Duinlicht/issues)
-
 ## Live Studio
 
-Open **Live Studio** in the sidebar. Hover over a scene to see it move, select it for a larger preview, then choose **Set Live Wallpaper**. Adjust **Motion** to slow down or speed up the built-in scenes. They are drawn on your Mac and work offline.
+| [Home](Docs/home-5.png) | [Live Studio](Docs/studio-5.png) | [Collections](Docs/collection-5.png) |
+| --- | --- | --- |
+| [![Home with Polar Lights](Docs/home-5.png)](Docs/home-5.png) | [![Saturn Rise and Day Cycle](Docs/studio-5.png)](Docs/studio-5.png) | [![Golden Hour photo collection](Docs/collection-5.png)](Docs/collection-5.png) |
+
+*Preview panes with a sample library. Select an image to enlarge it.*
+
+Ten animated scenes run offline. Hover over a scene to preview it, adjust **Motion** and choose **Set Live Wallpaper**.
+
+<details>
+<summary>Explore all ten scenes</summary>
 
 | Scene | Motion |
 | --- | --- |
@@ -68,6 +90,8 @@ Open **Live Studio** in the sidebar. Hover over a scene to see it move, select i
 | Beacon Bay | A lighthouse sweeping across the waves |
 | Saturn Rise | A ringed planet and its orbiting moon |
 
+</details>
+
 ### Day Cycle
 
 Expand **Day Cycle** in Live Studio to choose a built-in scene for each local start time (06:00, 12:00, 18:00 and 22:00). Turn on the switch to start. Playback catches up to the current time after a pause. The cycle resumes when you reopen Duinlicht. Enable **Open at Login** to start it with your Mac.
@@ -80,44 +104,11 @@ Live wallpapers run in a separate layer behind desktop icons while Duinlicht is 
 
 Desktop playback pauses when the display sleeps or the session locks. In **Settings**, you can also pause on battery or when a foreground app covers an entire screen. Both options are on by default. Full-screen detection uses window bounds and may vary by app. The studio preview has its own pause button.
 
-## Installation
-
-Download [Duinlicht 5.0 for Apple Silicon](https://github.com/QuietPixel404/Duinlicht/releases/download/v5.0/Duinlicht-5.0-arm64.zip), unzip it, then drag **Duinlicht.app** into **Applications**. Open the app and look for the photo icon in the menu bar. This build is ad hoc signed and has not been notarized by Apple. macOS may block it on first launch.
-
-To verify the archive, download [SHA256SUMS](https://github.com/QuietPixel404/Duinlicht/releases/download/v5.0/SHA256SUMS) into the same folder and run `shasum -a 256 -c SHA256SUMS` there.
-
-### Build from source
-
-The repository ZIP contains **source code**. To build Duinlicht, you need macOS 14 or later, Swift 6, and the macOS SDK. The app has been tested on Apple Silicon with Swift 6.4.
-
-1. [Download the ZIP](https://github.com/QuietPixel404/Duinlicht/archive/refs/heads/main.zip) and extract it.
-2. In Finder, right-click the extracted folder and choose **Services → New Terminal at Folder**.
-3. Run these commands.
-
-```sh
-bash build.sh
-open Duinlicht.app
-```
-
-You can now move **Duinlicht.app** from the project folder to **Applications**. The build script signs the app locally. Apple has not notarized this build.
-
-<details>
-<summary><strong>Install with Git</strong></summary>
-
-```sh
-git clone https://github.com/QuietPixel404/Duinlicht.git
-cd Duinlicht
-bash build.sh
-open Duinlicht.app
-```
-
-</details>
-
 ## Home and collections
 
 Preview the three newest scenes on Home, then open Live Studio to set one. Use **New Collection** (⌘N) or right-click a photo and choose **Collections**. Checked collections contain that photo. Click again to remove it. Right-click a collection to rename or delete it. Collections store references, so keep local originals in place. Online photos may require a connection.
 
-## Gallery
+## Offline 5K wallpapers
 
 Four original landscapes come with Duinlicht and work offline. Select any image to open its full **5120 × 2880** version.
 
@@ -164,6 +155,37 @@ Automatic rotation is off by default. Once enabled, it picks from your favorites
 Your settings, collections, favorites, and history of up to 50 wallpapers stay on your Mac. Local photos remain in their original folders. Duinlicht saves downloaded originals in `~/Library/Application Support/Duinlicht`.
 
 Wallhaven receives your search terms and filters. Duinlicht translates a few common Dutch search terms into English and limits searches to 45 requests per minute. Thumbnails and originals load from Wallhaven. Favorites saved in earlier versions may still load from their original providers.
+
+</details>
+
+## Verify the download
+
+To verify the archive, download [SHA256SUMS](https://github.com/QuietPixel404/Duinlicht/releases/download/v5.0/SHA256SUMS) into the same folder and run `shasum -a 256 -c SHA256SUMS` there.
+
+## Build from source
+
+The repository ZIP contains **source code**. To build Duinlicht, you need macOS 14 or later, Swift 6, and the macOS SDK. The app has been tested on Apple Silicon with Swift 6.4.
+
+1. [Download the ZIP](https://github.com/QuietPixel404/Duinlicht/archive/refs/heads/main.zip) and extract it.
+2. In Finder, right-click the extracted folder and choose **Services → New Terminal at Folder**.
+3. Run these commands.
+
+```sh
+bash build.sh
+open Duinlicht.app
+```
+
+You can now move **Duinlicht.app** from the project folder to **Applications**. The build script signs the app locally. Apple has not notarized this build.
+
+<details>
+<summary><strong>Install with Git</strong></summary>
+
+```sh
+git clone https://github.com/QuietPixel404/Duinlicht.git
+cd Duinlicht
+bash build.sh
+open Duinlicht.app
+```
 
 </details>
 

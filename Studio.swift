@@ -135,7 +135,10 @@ struct StudioHome: View {
                     Text(photos.count == 1 ? "1 photo" : "\(photos.count) photos").foregroundStyle(.secondary).font(.callout)
                 }
                 Spacer()
-            }.padding(10).background(.quaternary.opacity(0.55),in:.rect(cornerRadius:14))
+            }.padding(10)
+                .frame(maxWidth:.infinity,alignment:.leading)
+                .background(.quaternary.opacity(0.55),in:.rect(cornerRadius:14))
+                .contentShape(Rectangle())
         }.buttonStyle(.plain)
     }
 }

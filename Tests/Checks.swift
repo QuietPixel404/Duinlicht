@@ -4,6 +4,28 @@ import Foundation
     static func main() async throws {
         precondition(Library.appearance("Donker") == "Dark" && Library.appearance("Licht") == "Light")
         let library = Library()
+        let previousFavorites = library.favorites
+        defer { library.favorites = previousFavorites }
+        library.favorites = []
+        library.show("Favorites")
+        precondition(library.items.isEmpty && !library.online)
+        library.show("Duinlicht")
+        library.toggle(Photo.picks[1])
+        library.toggle(Photo.picks[2])
+        let reopened = Library()
+        reopened.show("Favorites")
+        precondition(reopened.items == [Photo.picks[2], Photo.picks[1]])
+        precondition(reopened.selected == Photo.picks[2])
+        reopened.query = "ocean"
+        reopened.feed = [Photo.picks[0]]
+        reopened.show("Favorites")
+        precondition(reopened.query.isEmpty && reopened.feed.isEmpty && !reopened.online)
+        precondition(reopened.items == reopened.favorites && reopened.items.count == 2)
+        reopened.toggle(reopened.selected)
+        precondition(reopened.selected == Photo.picks[1] && reopened.items.count == 1)
+        reopened.toggle(reopened.selected)
+        precondition(reopened.items.isEmpty && Library().favorites.isEmpty)
+        print("OK: Favorites navigation, search reset, persistence and removal")
         let album = Album(name:"Favorites")
         let prior = library.albums
         defer { library.albums = prior }

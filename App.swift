@@ -99,14 +99,26 @@ struct Gallery: View {
     }
     var body: some View {
         NavigationSplitView {
-            List(selection:Binding<String?>(get:{model.filtering ? nil : model.section},set:{ if let name = $0 { model.show(name) } })) {
+            List(selection:Binding<String?>(get:{model.filtering ? nil : model.section},set:{ if let name = $0, model.filtering || name != model.section { model.show(name) } })) {
                 Section("Library") {
                     row("Home","house")
                     row("Live Studio","waveform")
                     row("Duinlicht","sun.horizon")
                     row("On This Mac","desktopcomputer")
                     if !model.imported.isEmpty { row("Imported","photo.stack") }
-                    row("Favorites","heart").badge(model.favorites.count)
+                    Button { model.show("Favorites") } label: {
+                        HStack {
+                            Label("Favorites", systemImage:"heart.fill")
+                            Spacer(minLength:4)
+                            Text(model.favorites.count.formatted()).monospacedDigit()
+                        }
+                        .frame(maxWidth:.infinity, minHeight:24, alignment:.leading)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Favorites")
+                    .accessibilityValue(Text(model.favorites.count.formatted()))
+                    .tag("Favorites")
                     row("History","clock")
                 }
                 Section("Collections") {

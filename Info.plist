@@ -5,8 +5,8 @@
 <key>CFBundleIdentifier</key><string>nl.local.duinlicht</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconFile</key><string>icon.png</string>
-<key>CFBundleVersion</key><string>5.0</string>
-<key>CFBundleShortVersionString</key><string>5.0</string>
+<key>CFBundleVersion</key><string>5.0.1</string>
+<key>CFBundleShortVersionString</key><string>5.0.1</string>
 <key>CFBundleLocalizations</key><array><string>en</string></array>
 <key>CFBundleDevelopmentRegion</key><string>en</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
